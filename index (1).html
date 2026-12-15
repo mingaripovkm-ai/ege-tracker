@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Трекер ЕГЭ · 10 класс</title>
+<style>
+:root{--bg:#f6f6f7;--sf:#fff;--sf2:#f0f1f3;--tx:#1b1c20;--mu:#6b6f78;--ln:#e4e5e8;--ac:#5e6ad2;--acx:#fff;--r:#d8574f;--y:#c8921a;--g:#2f9e6a;--sh:0 1px 2px rgba(16,17,20,.05)}
+[data-theme=dark]{--bg:#0f1012;--sf:#16171a;--sf2:#1d1e22;--tx:#e7e8ea;--mu:#8b9099;--ln:#26282d;--ac:#8c94f5;--acx:#0f1012;--r:#ec6b63;--y:#e0ad3a;--g:#4fc08a;--sh:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:600}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.hd{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:8px}
+.hd h1{font-size:1.1rem}.hd small{color:var(--mu);font-size:.8rem;font-weight:400;margin-left:8px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.btn{background:var(--sf);border:1px solid var(--ln);border-radius:7px;padding:5px 11px;font-size:.84rem;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--mu)}
+.btn.sm{padding:3px 9px;font-size:.8rem}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;white-space:nowrap;color:var(--mu);font-weight:500;font-size:.9rem}
+nav button[aria-selected=true]{color:var(--tx);border-color:var(--ac)}
+main{padding-top:24px;padding-bottom:60px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:18px;box-shadow:var(--sh)}
+.box h3{font-size:1rem}
+.mu{color:var(--mu);font-size:.85rem}
+.pct{font-size:2rem;font-weight:700;letter-spacing:-.02em;margin:12px 0 10px}
+.pct small{font-size:.9rem;color:var(--mu);font-weight:400}
+.bar{display:flex;height:6px;background:var(--sf2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;transition:width .5s cubic-bezier(.3,.7,.2,1)}
+.bar .g{background:var(--g)}.bar .y{background:var(--y)}
+.cnts{display:flex;gap:6px 14px;margin-top:12px;flex-wrap:wrap;font-size:.84rem;color:var(--mu)}
+.cnts span{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.d0{background:var(--r)}.d1{background:var(--y)}.d2{background:var(--g)}
+.route{margin-top:20px}
+.rt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rt select{background:var(--sf2);border:1px solid var(--ln);border-radius:7px;padding:4px 8px}
+.rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.ri{background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ri.done{opacity:.55}.ri.done .rt2{text-decoration:line-through}
+.rm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ac)}
+.rt2{font-weight:500;flex:1}
+.ra{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.chk{display:flex;gap:6px;align-items:center;font-size:.85rem;cursor:pointer}
+.chk input,.dr li input{accent-color:var(--g);width:16px;height:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.head h2{font-size:1.4rem}.head .pct{margin:0;font-size:1.6rem}
+.note{margin:12px 0 0}
+.tb{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--ln);background:var(--sf);border-radius:7px;padding:4px 11px;font-size:.84rem;color:var(--mu)}
+.chip[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.tb input[type=search]{flex:1 1 220px;background:var(--sf);border:1px solid var(--ln);border-radius:7px;padding:6px 11px;min-width:0}
+.list{display:grid;gap:6px}
+.card{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:10px 14px 10px 18px;background:var(--sf);border:1px solid var(--ln);border-radius:9px;cursor:pointer;transition:border-color .15s}
+.card:hover,.cc:hover{border-color:var(--mu)}
+.card::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--r)}
+.card.s1::before{background:var(--y)}.card.s2::before{background:var(--g)}
+.num{font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums}
+.card h3,.cc h3{font-size:.95rem;font-weight:500;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:4px 5px;margin-top:4px;align-items:center}
+.lv{font-size:.72rem;color:var(--mu);border:1px solid var(--ln);border-radius:5px;padding:0 6px}
+.l2{color:var(--tx);border-color:var(--mu)}
+.m{display:inline-block;border-radius:5px;padding:0 6px;font-weight:600;font-size:.72rem}
+.mw2{opacity:.8}.mx2{opacity:.55}
+.mr{background:#fbd9bd;color:#7a3a05}.ma{background:#dcc9f5;color:#4a2a82}.mk{background:#bfdcf8;color:#10407a}
+.mt{background:#c6ebd3;color:#17613a}.mw{background:#cfd4f7;color:#2a3485}.mx{background:#e3e7ee;color:#2b3547}
+.seg{display:inline-flex;background:var(--sf2);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:0;background:none;border-radius:6px;padding:4px 10px;font-size:.8rem;color:var(--mu);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.seg button[aria-pressed=true]{color:var(--tx);box-shadow:0 0 0 1px var(--ln)}
+.seg button[data-st="0"][aria-pressed=true]{background:color-mix(in srgb,var(--r) 15%,var(--sf))}
+.seg button[data-st="1"][aria-pressed=true]{background:color-mix(in srgb,var(--y) 17%,var(--sf))}
+.seg button[data-st="2"][aria-pressed=true]{background:color-mix(in srgb,var(--g) 15%,var(--sf))}
+.nb{background:none;border:1px dashed var(--ln);border-radius:7px;padding:4px 10px;font-size:.8rem;color:var(--mu);white-space:nowrap}
+.nb.has{border-style:solid;color:var(--tx);background:var(--sf2)}
+.cc{background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:14px 16px;cursor:pointer;display:grid;gap:10px}
+.cch{display:flex;gap:12px;align-items:center}.cch h3{flex:1}
+.errs{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.88rem}
+.errs li:before{content:"⚠";color:var(--y);margin-right:8px}
+.errs li.dn{color:var(--mu);text-decoration:line-through}.errs li.dn:before{content:"✓";color:var(--g)}
+.view{font-size:.9rem;overflow-wrap:anywhere}
+.view code,.view pre,.dr textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.view code{background:var(--sf2);border:1px solid var(--ln);border-radius:4px;padding:0 4px;font-size:.86em}
+.view pre{background:var(--sf2);border:1px solid var(--ln);border-radius:7px;padding:8px 10px;margin:6px 0;white-space:pre-wrap;font-size:.84rem}
+.empty{text-align:center;color:var(--mu);padding:40px 10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:25}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--sf);border-left:1px solid var(--ln);transform:translateX(100%);transition:transform .25s,visibility 0s .25s;visibility:hidden;z-index:30;display:flex;flex-direction:column}
+.dr.on{transform:none;visibility:visible;transition:transform .25s}
+.dh{display:flex;justify-content:space-between;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--ln)}
+.dh h3{font-size:1.05rem;margin-top:2px}
+.db{padding:18px 20px 30px;overflow-y:auto;display:grid;gap:22px;align-content:start}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sh h4{font-size:.9rem}
+.dr textarea,.dr input[type=text]{width:100%;background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:9px 11px}
+.dr textarea{min-height:190px;resize:vertical;font-size:.86rem}
+.hint{margin:6px 0 0;font-size:.78rem;color:var(--mu)}
+.dr ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.dr li{display:flex;align-items:center;gap:6px;border-radius:7px;padding:5px 6px}
+.dr li:hover{background:var(--sf2)}
+.dr li label{flex:1;display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.9rem}
+.dr li.dn span{color:var(--mu);text-decoration:line-through}
+.ic{background:none;border:0;color:var(--mu);border-radius:6px;padding:2px 7px}
+.ic:hover{background:var(--sf2);color:var(--tx)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--mu);font-size:.78rem;padding:0 16px 30px}
+@media(max-width:720px){.wrap{padding:0 14px}.hd small{display:none}.card{grid-template-columns:28px minmax(0,1fr)}.card .seg,.card .nb{grid-column:1/-1}.card .seg{display:flex}.card .seg button{flex:1;justify-content:center}.head .pct{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <h1>Трекер ЕГЭ<small>10 класс</small></h1>
+    <div class="acts">
+      <button class="btn" id="bExp">Экспорт JSON</button>
+      <button class="btn" id="bImp">Импорт JSON</button>
+      <button class="btn" id="bRes">Сбросить</button>
+      <button class="btn" id="bTh" aria-label="Переключить тему">Тема</button>
+      <input type="file" id="fIn" accept="application/json,.json" hidden>
+    </div>
+  </div>
+  <div class="wrap"><nav id="nav" role="tablist"></nav></div>
+</header>
+<main class="wrap" id="app"></main>
+<footer>Данные хранятся только в вашем браузере. Перед экзаменом сверяйте структуру с демоверсией ФИПИ на fipi.ru.</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" role="dialog" aria-label="Заметки к заданию" aria-hidden="true">
+  <div class="dh"><div><div class="mu" id="drK"></div><h3 id="drT"></h3></div><button class="ic" id="drX" aria-label="Закрыть">✕</button></div>
+  <div class="db">
+    <div><div class="seg" id="drSeg"></div></div>
+    <section>
+      <div class="sh"><h4>Алгоритм / Формулы / Идея решения</h4><button class="btn sm" id="algB">Править</button></div>
+      <div class="view" id="algV"></div>
+      <textarea id="algE" placeholder="Шаги решения, формулы, шаблон кода…"></textarea>
+      <p class="hint">`код или формула` — моноширинный шрифт, ```блок кода``` — тройные кавычки, **жирный** — двойные звёздочки.</p>
+    </section>
+    <section>
+      <div class="sh"><h4>Типичные ошибки и ловушки</h4></div>
+      <input type="text" id="errI" placeholder="Новая ошибка, например «Проверить ОДЗ», и Enter" maxlength="300">
+      <ul id="errL"></ul>
+      <p class="hint">Отмечайте пункты, которые уже не путаете. Крестик удаляет пункт.</p>
+    </section>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- База заданий: [номер, тема, уровень 0=Базовый 1=Повышенный 2=Высокий] ---------- */
+const D={
+inf:{name:'Информатика',t:[
+[1,'Графы: анализ информационных моделей',0],[2,'Построение таблиц истинности логических выражений',0],
+[3,'Таблица «Магазины»: базы данных и электронные таблицы',0],[4,'Кодирование и декодирование: условие Фано',0],
+[5,'N → R: анализ алгоритма для исполнителя (автомат)',0],[6,'Исполнитель «Черепаха»: циклы и построение фигур',0],
+[7,'Кодирование графической и звуковой информации, объём файлов',0],[8,'Комбинаторика: слова и числа с ограничениями',0],
+[9,'Числа в таблице: обработка числовой информации',0],[10,'Поиск слов в текстовом документе',0],
+[11,'Детали / фабрики: количество информации, пароли, идентификаторы',0],[12,'Машина Тьюринга: исполнитель «Редактор»',0],
+[13,'IP-адреса и маски сетей',0],[14,'Позиционные системы счисления',1],
+[15,'ДЕЛ(n, m): истинность логических выражений (отрезки, делимость, поразрядные)',1],[16,'Рекурсивные алгоритмы',1],
+[17,'Пары: обработка целочисленных данных в файле',1],[18,'Робот и монеты: динамическое программирование',1],
+[19,'Теория игр (камни): одна куча, выигрышная позиция',1],[20,'Теория игр: два хода, стратегия Пети и Вани',1],
+[21,'Теория игр: два варианта выигрыша, поиск максимального S',2],[22,'Процессы: многопоточные вычисления и зависимости',1],
+[23,'Исполнитель: количество программ с условиями',1],[24,'Строки: обработка символьных строк в файле',2],
+[25,'Делители / маски: перебор и обработка целых чисел',2],[26,'Сортировка: жадные алгоритмы',2],[27,'Кластеры: анализ данных в больших файлах',2]]},
+mat:{name:'Профильная математика',t:[
+[1,'Планиметрия: треугольники, окружности, многоугольники',0],[2,'Векторы: координаты, скалярное произведение',0],
+[3,'Стереометрия: объёмы и площади поверхностей',0],[4,'Начала теории вероятностей',0],
+[5,'Вероятности сложных событий: теоремы сложения и умножения',0],[6,'Простейшие уравнения: рациональные, показательные, логарифмические',0],
+[7,'Вычисления и преобразования выражений',0],[8,'Производная и первообразная, исследование графика',0],
+[9,'Задачи с прикладным содержанием',0],[10,'Текстовые задачи: движение, работа, смеси',0],
+[11,'Графики функций: определение формулы по графику',0],[12,'Наибольшее и наименьшее значение функции',1],
+[13,'Уравнения: тригонометрические и с отбором корней',1],[14,'Стереометрия: доказательство и вычисление (сечения, углы, расстояния)',1],
+[15,'Неравенства: логарифмические, показательные, смешанные',1],[16,'Финансовая математика: кредиты и вклады',2],
+[17,'Планиметрия: задача с доказательством и вычислением',2],[18,'Задача с параметром',2],[19,'Числа и их свойства',2]]},
+rus:{name:'Русский язык',t:[
+[1,'Информационная обработка письменных текстов: главная информация',0],[2,'Средства связи предложений в тексте',0],
+[3,'Лексическое значение слова',0],[4,'Орфоэпические нормы: постановка ударения',0],
+[5,'Лексические нормы: паронимы',0],[6,'Лексические нормы: лишнее слово, плеоназм, тавтология',0],
+[7,'Морфологические нормы: образование форм слов',0],[8,'Синтаксические нормы: построение предложений',0],
+[9,'Правописание корней',0],[10,'Правописание приставок',0],
+[11,'Правописание суффиксов (кроме -Н-/-НН-)',0],[12,'Правописание личных окончаний глаголов и суффиксов причастий',0],
+[13,'Слитное и раздельное написание НЕ и НИ',0],[14,'Слитное, дефисное, раздельное написание слов',0],
+[15,'Правописание -Н- и -НН- в словах разных частей речи',0],[16,'Знаки препинания: однородные члены и сложное предложение',1],
+[17,'Знаки препинания: обособленные члены предложения',1],[18,'Знаки препинания: вводные слова и обращения',1],
+[19,'Знаки препинания в сложноподчинённом предложении',1],[20,'Знаки препинания в сложном предложении с разными видами связи',1],
+[21,'Пунктуационный анализ',1],[22,'Смысловая и композиционная целостность текста',1],
+[23,'Функционально-смысловые типы речи',1],[24,'Лексика и фразеология: анализ текста',1],
+[25,'Средства связи предложений: анализ текста',1],[26,'Языковые средства выразительности: тропы и фигуры',2],
+[27,'Сочинение: проблема, комментарий, позиция автора, аргументы',2]]}
+};
+/* Чем решать задания по информатике (шпаргалка 2027): [лучший, средний, худший] */
+const M={1:['Ручной','Автокод',''],2:['Код + ручной','Автокод',''],3:['Таблицы','',''],4:['Ручной','','Код'],5:['Код','','Ручной'],
+6:['Ручной','Код','Автокод'],7:['Ручной','Код',''],8:['Код','','Ручной'],9:['Код','','Таблицы'],10:['Word','',''],
+11:['Код','','Ручной'],12:['Ручной','','Автокод'],13:['Код','Ручной',''],14:['Код','',''],15:['Код','Ручной',''],
+16:['Код + ручной','',''],17:['Код','','Таблицы'],18:['Таблицы','',''],19:['Автокод / ручной','','Таблицы'],
+20:['Автокод / ручной','','Таблицы'],21:['Автокод / ручной','','Таблицы'],22:['Таблицы','Код',''],23:['Код','',''],
+24:['Код','',''],25:['Код','',''],26:['Таблицы / код','',''],27:['Код','','Таблицы']};
+const mcls=s=>/[+\/]/.test(s)?'mx':s==='Ручной'?'mr':s==='Автокод'?'ma':s==='Код'?'mk':s==='Таблицы'?'mt':'mw';
+
+const KS=Object.keys(D),LV=['Базовый','Повышенный','Высокий'],ST=['Изучить','В работе','На автомате'],STN=['Красный','Жёлтый','Зелёный'];
+const TABS=[['dash','Дашборд и маршрут'],['inf','Информатика (1–27)'],['mat','Профильная математика (1–19)'],['rus','Русский язык (1–27)']];
+const DAYS=[[1,'Понедельник'],[2,'Вторник'],[3,'Среда'],[4,'Четверг'],[5,'Пятница'],[6,'Суббота'],[0,'Воскресенье']];
+const FOCUS={1:'inf',4:'inf',2:'mat',5:'mat',3:'rus',6:'rus'};
+const KEY='ege10_tracker_v1';
+const F={};KS.forEach(k=>F[k]={f:-1,q:'',cs:false});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const td=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- Состояние (обратно совместимо: старое поле n -> alg, счётчик c отбрасывается) ---------- */
+const mk=()=>{const s={theme:null,route:null,today:{date:td(),items:{}},d:{}};KS.forEach(k=>{s.d[k]={};D[k].t.forEach(t=>s.d[k][t[0]]={s:0,alg:'',err:[]})});return s};
+function merge(r){const b=mk();b.theme=r.theme==='dark'||r.theme==='light'?r.theme:null;
+  KS.forEach(k=>{for(const n in b.d[k]){const x=r.d&&r.d[k]&&r.d[k][n];if(!x)continue;
+    b.d[k][n]={s:[0,1,2].includes(x.s)?x.s:0,alg:String(x.alg!==undefined?x.alg:(x.n||'')),
+      err:Array.isArray(x.err)?x.err.filter(e=>e&&e.t).map(e=>({t:String(e.t).slice(0,300),done:!!e.done})):[]}}});
+  if(r.today&&r.today.date===td()&&r.today.items)b.today=r.today;
+  if(r.route&&r.route.f&&Array.isArray(r.route.warm))b.route=r.route;
+  return b}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.d)return merge(r)}catch(e){}return mk()}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const tdy=()=>{if(S.today.date!==td())S.today={date:td(),items:{}};return S.today.items};
+
+/* ---------- Утилиты ---------- */
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+function stats(k){const cnt=[0,0,0],t=D[k].t.length;for(const n in S.d[k])cnt[S.d[k][n].s]++;
+  return{cnt,t,p:Math.round((cnt[2]+cnt[1]*.5)/t*100),g:cnt[2]/t*100,y:cnt[1]/t*100}}
+const barH=s=>`<div class="bar"><i class="g" style="width:${s.g}%"></i><i class="y" style="width:${s.y}%"></i></div>`;
+const tsk=(k,n)=>D[k].t.find(t=>t[0]==n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const list=(k,st)=>Object.keys(S.d[k]).filter(n=>S.d[k][n].s===st).map(n=>[k,+n]);
+const hasN=x=>x.alg.trim()||x.err.length, cntN=x=>x.err.length+(x.alg.trim()?1:0);
+function md(s){if(!s.trim())return'';
+  return esc(s).split('```').map((p,i)=>i%2?`<pre>${p.replace(/^\n/,'')}</pre>`:
+    p.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')).join('')}
+function mth(n){const m=M[n];if(!m)return'';const pre=['','≈ ','✕ '],cl=['','mw2','mx2'];
+  return m.map((v,i)=>v?`<span class="m ${mcls(v)} ${cl[i]}" title="${['Лучший','Средний','Худший'][i]} способ">${pre[i]}${v}</span>`:'').join('')}
+const segH=s=>ST.map((l,i)=>`<button data-st="${i}" aria-pressed="${s===i}" aria-label="${STN[i]}: ${l.toLowerCase()}"><i class="dot d${i}"></i>${l}</button>`).join('');
+
+function applyTheme(){const t=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  document.documentElement.dataset.theme=t;$('#bTh').textContent=t==='dark'?'Светлая тема':'Тёмная тема'}
+
+/* ---------- Маршрут ---------- */
+const focusFor=day=>FOCUS[day]||KS.slice().sort((a,b)=>stats(a).p-stats(b).p)[0];
+function genRoute(day){const f=focusFor(day),o=KS.filter(k=>k!==f);
+  const warm=shuffle(list(f,1)).concat(shuffle(o.flatMap(k=>list(k,1)))).slice(0,2);
+  let reds=shuffle(list(f,0));if(!reds.length)reds=shuffle(o.flatMap(k=>list(k,0)));
+  S.route={day,f,warm,learn:reds[0]||null};save()}
+function riH(p,label){if(!p)return'';const[k,n]=p,x=S.d[k][n],dn=!!tdy()[k+','+n];
+  return`<div class="ri${dn?' done':''}"><div class="rm"><span class="tag">${label}</span><span class="mu">${D[k].name} · №${n}</span><i class="dot d${x.s}" title="${STN[x.s]}"></i></div>
+  <div class="rt2">${esc(tsk(k,n)[1])}</div><div class="ra"><button class="btn" data-go="${k},${n}">Открыть</button>
+  <label class="chk"><input type="checkbox" data-done="${k},${n}"${dn?' checked':''}>Готово</label></div></div>`}
+function routeHTML(){const r=S.route;
+  return`<div class="rt"><div><h3>Маршрут на сегодня</h3><span class="mu">Фокус дня: ${D[r.f].name}</span></div>
+  <div><select id="day" aria-label="День недели">${DAYS.map(d=>`<option value="${d[0]}"${d[0]==r.day?' selected':''}>${d[1]}</option>`).join('')}</select>
+  <button class="btn" id="reroll">Другие задачи</button></div></div>
+  <div class="rc">${r.warm.map(p=>riH(p,'Разминка')).join('')||'<div class="ri mu">Жёлтых тем пока нет: переведите темы в «В работе», и они появятся здесь.</div>'}
+  ${riH(r.learn,'Изучить')||'<div class="ri mu">Красных тем не осталось. Отличная работа!</div>'}</div>`}
+const renderRoute=()=>{const e=$('#route');if(e)e.innerHTML=routeHTML()};
+
+/* ---------- Дашборд ---------- */
+function renderDash(){
+  if(!S.route)genRoute(new Date().getDay());
+  $('#v-dash').innerHTML=`<div class="g3">${KS.map(k=>{const s=stats(k);
+    return`<div class="box"><h3>${D[k].name}</h3><div class="mu">Освоено ${s.cnt[2]} из ${s.t} тем</div>
+    <div class="pct">${s.p}<small>% готовности</small></div>${barH(s)}
+    <div class="cnts"><span><i class="dot d0"></i>${s.cnt[0]} красных</span><span><i class="dot d1"></i>${s.cnt[1]} жёлтых</span><span><i class="dot d2"></i>${s.cnt[2]} зелёных</span></div></div>`}).join('')}</div>
+  <section class="box route" id="route"></section>`;
+  renderRoute()}
+
+/* ---------- Предметы ---------- */
+function buildSubjects(){KS.forEach(k=>{const s=document.createElement('section');s.id='v-'+k;s.hidden=true;
+  s.innerHTML=`<div class="head"><div><h2>${D[k].name}</h2><span class="mu" id="sub-${k}"></span></div><div class="pct" id="pct-${k}"></div></div><div id="bar-${k}"></div>
+  ${k==='inf'?'<p class="mu note">Способы решения: без значка — лучший, ≈ — средний, ✕ — худший (шпаргалка на 2027 год).</p>':''}
+  <div class="tb"><div class="chips" id="ch-${k}"></div><input type="search" id="q-${k}" placeholder="Поиск по теме или номеру" aria-label="Поиск по теме"></div><div class="list" id="ls-${k}"></div>`;
+  $('#app').appendChild(s)})}
+function updateHead(k){const s=stats(k),nn=Object.values(S.d[k]).filter(hasN).length;
+  $('#sub-'+k).textContent=`Освоено ${s.cnt[2]} из ${s.t} тем · в работе ${s.cnt[1]}`;$('#pct-'+k).innerHTML=`${s.p}<small>%</small>`;$('#bar-'+k).innerHTML=barH(s);
+  const ch=[['Все',-1,s.t],['Красные',0,s.cnt[0]],['Жёлтые',1,s.cnt[1]],['Зелёные',2,s.cnt[2]]];
+  $('#ch-'+k).innerHTML=ch.map(c=>`<button class="chip" data-f="${k},${c[1]}" aria-pressed="${F[k].f===c[1]}">${c[0]} · ${c[2]}</button>`).join('')+
+    `<button class="chip" data-cs="${k}" aria-pressed="${F[k].cs}" title="Только задания с заметками, в виде для повторения">Шпаргалка по ошибкам · ${nn}</button>`}
+function cardH(t,k){const[n,name,lv]=t,x=S.d[k][n],c=cntN(x);
+  return`<article class="card s${x.s}" tabindex="0" data-k="${k}" data-n="${n}"><span class="num">${n}</span>
+  <div><h3>${esc(name)}</h3><div class="tags"><span class="lv l${lv}">${LV[lv]}</span>${k==='inf'?mth(n):''}</div></div>
+  <div class="seg" role="group" aria-label="Статус задания ${n}">${segH(x.s)}</div>
+  <button class="nb${c?' has':''}">${c?'Заметки • '+c:'+ Заметка'}</button></article>`}
+function ccH(t,k){const[n,name]=t,x=S.d[k][n];
+  return`<article class="cc" data-k="${k}" data-n="${n}"><div class="cch"><span class="num">${n}</span><h3>${esc(name)}</h3><i class="dot d${x.s}" title="${STN[x.s]}"></i></div>
+  ${x.alg.trim()?`<div class="view">${md(x.alg)}</div>`:''}
+  ${x.err.length?`<ul class="errs">${x.err.map(e=>`<li class="${e.done?'dn':''}">${esc(e.t)}</li>`).join('')}</ul>`:''}</article>`}
+function renderList(k){const q=F[k].q.trim().toLowerCase(),f=F[k].f,cs=F[k].cs;
+  const rows=D[k].t.filter(t=>{const x=S.d[k][t[0]];return(f<0||x.s===f)&&(!q||t[1].toLowerCase().includes(q)||String(t[0])===q)&&(!cs||hasN(x))});
+  $('#ls-'+k).innerHTML=rows.length?rows.map(t=>cs?ccH(t,k):cardH(t,k)).join(''):
+    `<div class="empty">${cs?'Пока нет заданий с заметками. Откройте любое задание и добавьте алгоритм или типичные ошибки.':'Ничего не найдено. Измените фильтр или поисковый запрос.'}</div>`}
+const renderSubject=k=>{updateHead(k);renderList(k)};
+
+/* ---------- Боковая панель заметок ---------- */
+let DR=null,E=false;const dr=$('#dr');
+function openDr(k,n){DR={k,n};dr.dataset.k=k;dr.dataset.n=n;const x=S.d[k][n];E=!x.alg.trim();
+  $('#drK').textContent=D[k].name+' · задание '+n;$('#drT').textContent=tsk(k,n)[1];$('#algE').value=x.alg;renderDr();
+  dr.classList.add('on');$('#ov').classList.add('on');dr.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  setTimeout(()=>(E?$('#algE'):$('#errI')).focus(),60)}
+function renderDr(){const x=S.d[DR.k][DR.n];
+  $('#drSeg').innerHTML=segH(x.s);$('#algE').hidden=!E;$('#algV').hidden=E;$('#algB').textContent=E?'Готово':'Править';
+  $('#algV').innerHTML=md(x.alg)||'<span class="mu">Пока пусто. Нажмите «Править».</span>';
+  $('#errL').innerHTML=x.err.map((e,i)=>`<li class="${e.done?'dn':''}"><label><input type="checkbox" data-ei="${i}"${e.done?' checked':''}><span>${esc(e.t)}</span></label><button class="ic" data-ed="${i}" aria-label="Удалить пункт">✕</button></li>`).join('')}
+function closeDr(){if(!DR)return;DR=null;dr.classList.remove('on');$('#ov').classList.remove('on');dr.setAttribute('aria-hidden','true');document.body.style.overflow='';rf()}
+
+/* ---------- Навигация ---------- */
+let cur='dash';
+const buildNav=()=>{$('#nav').innerHTML=TABS.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="false">${t[1]}</button>`).join('')};
+function show(tab){cur=tab;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  TABS.forEach(t=>{$('#v-'+t[0]).hidden=t[0]!==tab});if(tab==='dash')renderDash();else renderSubject(tab);scrollTo({top:0})}
+const rf=()=>{if(cur==='dash')renderDash();else renderSubject(cur)};
+const renderAll=()=>{applyTheme();KS.forEach(renderSubject);show(cur)};
+
+/* ---------- События ---------- */
+document.addEventListener('click',e=>{const t=e.target,b=t.closest('button'),d=b?b.dataset:{};
+  if(b){
+    if(d.tab)return show(d.tab);
+    if(d.go){const[k,n]=d.go.split(',');return openDr(k,+n)}
+    if(d.f){const[k,f]=d.f.split(',');F[k].f=+f;return renderSubject(k)}
+    if(d.cs){F[d.cs].cs=!F[d.cs].cs;return renderSubject(d.cs)}
+    if(b.id==='reroll'){genRoute(+$('#day').value);return renderRoute()}
+    if(b.id==='drX')return closeDr();
+    if(b.id==='algB'){E=!E;renderDr();if(E)$('#algE').focus();return}
+    if(d.ed!==undefined){S.d[DR.k][DR.n].err.splice(+d.ed,1);save();return renderDr()}
+    if(d.st!==undefined){const h=b.closest('[data-n]'),k=h.dataset.k,n=+h.dataset.n;S.d[k][n].s=+d.st;save();
+      return h===dr?renderDr():renderSubject(k)}
+  }
+  if(t.id==='ov')return closeDr();
+  const c=t.closest('.card,.cc');if(c&&!t.closest('.seg'))openDr(c.dataset.k,+c.dataset.n)});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(t.id==='day'){genRoute(+t.value);return renderRoute()}
+  if(d.done){tdy()[d.done]=t.checked;save();renderRoute()}
+  if(d.ei!==undefined){S.d[DR.k][DR.n].err[+d.ei].done=t.checked;save();renderDr()}});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.type==='search'){const k=t.id.slice(2);F[k].q=t.value;renderList(k)}
+  if(t.id==='algE'){S.d[DR.k][DR.n].alg=t.value;save()}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeDr();
+  if(e.key==='Enter'&&e.target.id==='errI'){const v=e.target.value.trim();if(!v)return;
+    S.d[DR.k][DR.n].err.push({t:v,done:false});save();e.target.value='';renderDr()}
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')&&e.target===document.activeElement){e.preventDefault();openDr(e.target.dataset.k,+e.target.dataset.n)}});
+$('#bTh').onclick=()=>{S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();applyTheme()};
+$('#bExp').onclick=()=>{const data=JSON.stringify({app:'ege10-tracker',version:2,exported:new Date().toISOString(),theme:S.theme,d:S.d},null,2);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  a.download='ege-tracker-'+td()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Файл сохранён')};
+$('#bImp').onclick=()=>$('#fIn').click();
+$('#fIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j.d!=='object')throw 0;
+    if(!confirm('Заменить текущий прогресс данными из файла?'))return;
+    closeDr();S=merge(j);S.route=null;save();renderAll();toast('Прогресс импортирован')}
+    catch(err){toast('Не удалось прочитать файл: нужен JSON, экспортированный из этого трекера')}};
+  r.readAsText(f);e.target.value=''};
+$('#bRes').onclick=()=>{if(!confirm('Сбросить весь прогресс, заметки и ошибки к стартовым значениям? Это действие нельзя отменить.'))return;
+  closeDr();const th=S.theme;S=mk();S.theme=th;save();KS.forEach(k=>{F[k]={f:-1,q:'',cs:false};$('#q-'+k).value=''});renderAll();toast('Данные сброшены')};
+
+/* ---------- Старт ---------- */
+$('#app').innerHTML='<section id="v-dash"></section>';
+buildNav();buildSubjects();
+renderAll();
+</script>
+</body>
+</html>
