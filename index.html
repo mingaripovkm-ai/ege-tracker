@@ -35,7 +35,7 @@ nav button{background:none;border:0;border-bottom:2px solid transparent;padding:
 nav button[aria-selected=true]{color:var(--tx);border-color:var(--ac)}
 main{padding-top:24px;padding-bottom:60px}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.box{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:18px;box-shadow:var(--sh)}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:18px;box-shadow:var(--sh);min-width:0}
 .box h3{font-size:1rem}
 .mu{color:var(--mu);font-size:.85rem}
 .pct{font-size:2rem;font-weight:700;letter-spacing:-.02em;margin:10px 0 8px}
@@ -48,14 +48,20 @@ main{padding-top:24px;padding-bottom:60px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 .d0{background:var(--r)}.d1{background:var(--y)}.d2{background:var(--g)}
 
-.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:14px;margin-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:14px;margin-bottom:18px;align-items:stretch}
 .todo-add{display:flex;gap:8px;margin-top:12px}
 .todo-add input{flex:1;background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:7px 11px;min-width:0}
-.tlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-.titem{display:flex;align-items:center;gap:10px;background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:8px 11px}
-.titem label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.92rem}
-.titem input[type=checkbox]{accent-color:var(--g);width:17px;height:17px;flex:none}
+.tlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;min-width:0}
+.titem{display:flex;align-items:flex-start;gap:8px;background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-width:0;max-width:100%;transition:transform .12s,border-color .12s,opacity .12s}
+.titem.dragging{opacity:.45}
+.titem.drag-over{border-color:var(--ac);box-shadow:0 -2px 0 var(--ac)}
+.drag-h{color:var(--mu);cursor:grab;user-select:none;padding:0 3px;line-height:1.3;font-size:.95rem;flex:none}
+.drag-h:active{cursor:grabbing}
+.titem label{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.92rem}
+.titem label span{flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.titem input[type=checkbox]{accent-color:var(--g);width:17px;height:17px;flex:none;margin-top:2px}
 .titem.dn span{color:var(--mu);text-decoration:line-through}
+.cd-box{display:flex;flex-direction:column}
 .cd-num{font-size:2.2rem;font-weight:700;color:var(--ac);line-height:1.1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
 .cd-bar{margin-top:12px}
 
@@ -63,22 +69,24 @@ main{padding-top:24px;padding-bottom:60px}
 .cal-nav{display:flex;align-items:center;gap:8px}
 .cal-nav h2{font-size:1.25rem;min-width:170px;text-align:center}
 .week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.day-col{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+.day-col{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:180px;min-width:0}
 .day-col.today{border-color:var(--ac);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent)}
 .day-hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ln);padding-bottom:6px}
 .day-hd strong{font-size:.95rem}
 .day-col.today .day-hd strong{color:var(--ac)}
-.day-items{list-style:none;margin:0;padding:0;display:grid;gap:5px;flex:1;align-content:start}
-.di{display:flex;align-items:flex-start;gap:7px;font-size:.86rem;padding:4px 5px;border-radius:6px;background:var(--sf2)}
+.day-items{list-style:none;margin:0;padding:0;display:grid;gap:5px;flex:1;align-content:start;min-width:0}
+.di{display:flex;align-items:flex-start;gap:6px;font-size:.86rem;padding:4px 5px;border-radius:6px;background:var(--sf2);min-width:0;border:1px solid transparent}
+.di.dragging{opacity:.45}
+.di.drag-over{border-color:var(--ac);box-shadow:0 -2px 0 var(--ac)}
 .di input{accent-color:var(--g);margin-top:2px;flex:none}
-.di span{flex:1;word-break:break-word}
+.di span{flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word}
 .di.dn span{color:var(--mu);text-decoration:line-through}
 .day-add{display:flex;gap:5px}
 .day-add input{flex:1;min-width:0;background:var(--sf2);border:1px solid var(--ln);border-radius:6px;padding:5px 8px;font-size:.84rem}
 
 .month-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;text-align:center;font-size:.78rem;color:var(--mu);font-weight:600}
 .month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.mcell{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px;min-height:92px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.mcell{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px;min-height:92px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .15s;min-width:0;overflow:hidden}
 .mcell:hover{border-color:var(--mu)}
 .mcell.out{opacity:.4}
 .mcell.today{border-color:var(--ac)}
@@ -92,18 +100,6 @@ main{padding-top:24px;padding-bottom:60px}
 .subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .subtabs button{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:7px 14px;font-size:.88rem;color:var(--mu);font-weight:500}
 .subtabs button[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-.route{margin-top:18px}
-.rt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.rt select{background:var(--sf2);border:1px solid var(--ln);border-radius:7px;padding:4px 8px}
-.rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-.ri{background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.ri.done{opacity:.55}.ri.done .rt2{text-decoration:line-through}
-.rm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tag{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ac)}
-.rt2{font-weight:500;flex:1}
-.ra{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.chk{display:flex;gap:6px;align-items:center;font-size:.85rem;cursor:pointer}
-.chk input,.dr li input{accent-color:var(--g);width:16px;height:16px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
 .head h2{font-size:1.35rem}.head .pct{margin:0;font-size:1.55rem}
 .note{margin:10px 0 0}
@@ -113,4 +109,778 @@ main{padding-top:24px;padding-bottom:60px}
 .chip[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .tb input[type=search]{flex:1 1 220px;background:var(--sf);border:1px solid var(--ln);border-radius:7px;padding:6px 11px;min-width:0}
 .list{display:grid;gap:6px}
-.card{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:6px 14px;align-items:
+.card{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:10px 14px 10px 18px;background:var(--sf);border:1px solid var(--ln);border-radius:9px;cursor:pointer;transition:border-color .15s}
+.card:hover,.cc:hover{border-color:var(--mu)}
+.card::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--r)}
+.card.s1::before{background:var(--y)}.card.s2::before{background:var(--g)}
+.num{font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums}
+.card h3,.cc h3{font-size:.95rem;font-weight:500;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:4px 5px;margin-top:4px;align-items:center}
+.lv{font-size:.72rem;color:var(--mu);border:1px solid var(--ln);border-radius:5px;padding:0 6px}
+.l2{color:var(--tx);border-color:var(--mu)}
+.m{display:inline-block;border-radius:5px;padding:0 6px;font-weight:600;font-size:.72rem}
+.mw2{opacity:.8}.mx2{opacity:.55}
+.mr{background:#fbd9bd;color:#7a3a05}.ma{background:#dcc9f5;color:#4a2a82}.mk{background:#bfdcf8;color:#10407a}
+.mt{background:#c6ebd3;color:#17613a}.mw{background:#cfd4f7;color:#2a3485}.mx{background:#e3e7ee;color:#2b3547}
+.seg{display:inline-flex;background:var(--sf2);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:0;background:none;border-radius:6px;padding:4px 10px;font-size:.8rem;color:var(--mu);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.seg button[aria-pressed=true]{color:var(--tx);box-shadow:0 0 0 1px var(--ln)}
+.seg button[data-st="0"][aria-pressed=true]{background:color-mix(in srgb,var(--r) 15%,var(--sf))}
+.seg button[data-st="1"][aria-pressed=true]{background:color-mix(in srgb,var(--y) 17%,var(--sf))}
+.seg button[data-st="2"][aria-pressed=true]{background:color-mix(in srgb,var(--g) 15%,var(--sf))}
+.nb{background:none;border:1px dashed var(--ln);border-radius:7px;padding:4px 10px;font-size:.8rem;color:var(--mu);white-space:nowrap}
+.nb.has{border-style:solid;color:var(--tx);background:var(--sf2)}
+.cc{background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:14px 16px;cursor:pointer;display:grid;gap:10px}
+.cch{display:flex;gap:12px;align-items:center}.cch h3{flex:1}
+.errs{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.88rem}
+.errs li:before{content:"⚠";color:var(--y);margin-right:8px}
+.errs li.dn{color:var(--mu);text-decoration:line-through}.errs li.dn:before{content:"✓";color:var(--g)}
+.view{font-size:.9rem;overflow-wrap:anywhere}
+.view code,.view pre,.dr textarea,.cs-pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.view code{background:var(--sf2);border:1px solid var(--ln);border-radius:4px;padding:0 4px;font-size:.86em}
+.view pre,.cs-pre{background:var(--sf2);border:1px solid var(--ln);border-radius:7px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;font-size:.83rem;overflow-x:auto;line-height:1.45}
+.empty{text-align:center;color:var(--mu);padding:32px 10px}
+
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.cs-card h3{font-size:1rem;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cs-card p{margin:6px 0;font-size:.9rem;line-height:1.5}
+.cs-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:.88rem}
+.cs-list li{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline}
+.cs-list code{background:var(--sf2);border:1px solid var(--ln);border-radius:5px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;color:var(--ac)}
+.cs-list span{color:var(--tx)}
+
+.set-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--ln)}
+.set-row:last-child{border-bottom:0;padding-bottom:0}
+.set-row h4{font-size:.95rem;margin-bottom:2px}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:25}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--sf);border-left:1px solid var(--ln);transform:translateX(100%);transition:transform .25s,visibility 0s .25s;visibility:hidden;z-index:30;display:flex;flex-direction:column}
+.dr.on{transform:none;visibility:visible;transition:transform .25s}
+.dh{display:flex;justify-content:space-between;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--ln)}
+.dh h3{font-size:1.05rem;margin-top:2px}
+.db{padding:18px 20px 30px;overflow-y:auto;display:grid;gap:22px;align-content:start}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sh h4{font-size:.9rem}
+.dr textarea,.dr input[type=text]{width:100%;background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:9px 11px}
+.dr textarea{min-height:190px;resize:vertical;font-size:.86rem}
+.hint{margin:6px 0 0;font-size:.78rem;color:var(--mu)}
+.dr ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.dr li{display:flex;align-items:center;gap:6px;border-radius:7px;padding:5px 6px}
+.dr li:hover{background:var(--sf2)}
+.dr li label{flex:1;display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.9rem}
+.dr li.dn span{color:var(--mu);text-decoration:line-through}
+.ic{background:none;border:0;color:var(--mu);border-radius:6px;padding:2px 6px;font-size:.85rem;flex:none}
+.ic:hover{background:var(--sf2);color:var(--tx)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+  .wrap{padding:0 14px}.hd small{display:none}.hero{grid-template-columns:1fr}
+  .card{grid-template-columns:28px minmax(0,1fr)}.card .seg,.card .nb{grid-column:1/-1}.card .seg{display:flex}.card .seg button{flex:1;justify-content:center}
+  .month-grid,.month-dow{gap:3px}.mcell{min-height:66px;padding:5px}
+  .cs-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <h1>Трекер ЕГЭ<small>10 класс</small></h1>
+    <div class="pomo" id="pomo" title="Таймер фокуса (Pomodoro)">
+      <span class="pt" id="pTime">25:00</span>
+      <button id="pToggle" aria-label="Старт или пауза">▶</button>
+      <button id="pReset" aria-label="Сбросить таймер">↺</button>
+      <button id="pMode" aria-label="Переключить фокус или отдых">Фокус</button>
+    </div>
+  </div>
+  <div class="wrap"><nav id="nav" role="tablist"></nav></div>
+</header>
+
+<main class="wrap" id="app">
+  <section id="v-home"></section>
+  <section id="v-ege" hidden></section>
+  <section id="v-cal" hidden></section>
+  <section id="v-cpp" hidden></section>
+  <section id="v-set" hidden></section>
+</main>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" role="dialog" aria-label="Заметки к заданию" aria-hidden="true">
+  <div class="dh"><div><div class="mu" id="drK"></div><h3 id="drT"></h3></div><button class="ic" id="drX" aria-label="Закрыть">✕</button></div>
+  <div class="db">
+    <div><div class="seg" id="drSeg"></div></div>
+    <section>
+      <div class="sh"><h4>Алгоритм / Формулы / Идея решения</h4><button class="btn sm" id="algB">Править</button></div>
+      <div class="view" id="algV"></div>
+      <textarea id="algE" placeholder="Шаги решения, формулы, шаблон кода…"></textarea>
+      <p class="hint">`код или формула` — моноширинный шрифт, ```блок кода``` — тройные кавычки, **жирный** — двойные звёздочки.</p>
+    </section>
+    <section>
+      <div class="sh"><h4>Типичные ошибки и ловушки</h4></div>
+      <input type="text" id="errI" placeholder="Новая ошибка, например «Проверить ОДЗ», и Enter" maxlength="300">
+      <ul id="errL"></ul>
+      <p class="hint">Отмечайте пункты, которые уже не путаете. Крестик удаляет пункт.</p>
+    </section>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="fIn" accept="application/json,.json" hidden>
+
+<script>
+try {
+const D={
+inf:{name:'Информатика',t:[
+[1,'Графы: анализ информационных моделей',0],[2,'Построение таблиц истинности логических выражений',0],
+[3,'Таблица «Магазины»: базы данных и электронные таблицы',0],[4,'Кодирование и декодирование: условие Фано',0],
+[5,'N → R: анализ алгоритма для исполнителя (автомат)',0],[6,'Исполнитель «Черепаха»: циклы и построение фигур',0],
+[7,'Кодирование графической и звуковой информации, объём файлов',0],[8,'Комбинаторика: слова и числа с ограничениями',0],
+[9,'Числа в таблице: обработка числовой информации',0],[10,'Поиск слов в текстовом документе',0],
+[11,'Детали / фабрики: количество информации, пароли, идентификаторы',0],[12,'Машина Тьюринга: исполнитель «Редактор»',0],
+[13,'IP-адреса и маски сетей',0],[14,'Позиционные системы счисления',1],
+[15,'ДЕЛ(n, m): истинность логических выражений (отрезки, делимость, поразрядные)',1],[16,'Рекурсивные алгоритмы',1],
+[17,'Пары: обработка целочисленных данных в файле',1],[18,'Робот и монеты: динамическое программирование',1],
+[19,'Теория игр (камни): одна куча, выигрышная позиция',1],[20,'Теория игр: два хода, стратегия Пети и Вани',1],
+[21,'Теория игр: два варианта выигрыша, поиск максимального S',2],[22,'Процессы: многопоточные вычисления и зависимости',1],
+[23,'Исполнитель: количество программ с условиями',1],[24,'Строки: обработка символьных строк в файле',2],
+[25,'Делители / маски: перебор и обработка целых чисел',2],[26,'Сортировка: жадные алгоритмы',2],[27,'Кластеры: анализ данных в больших файлах',2]]},
+mat:{name:'Профильная математика',t:[
+[1,'Планиметрия: треугольники, окружности, многоугольники',0],[2,'Векторы: координаты, скалярное произведение',0],
+[3,'Стереометрия: объёмы и площади поверхностей',0],[4,'Начала теории вероятностей',0],
+[5,'Вероятности сложных событий: теоремы сложения и умножения',0],[6,'Простейшие уравнения: рациональные, показательные, логарифмические',0],
+[7,'Вычисления и преобразования выражений',0],[8,'Производная и первообразная, исследование графика',0],
+[9,'Задачи с прикладным содержанием',0],[10,'Текстовые задачи: движение, работа, смеси',0],
+[11,'Графики функций: определение формулы по графику',0],[12,'Наибольшее и наименьшее значение функции',1],
+[13,'Уравнения: тригонометрические и с отбором корней',1],[14,'Стереометрия: доказательство и вычисление (сечения, углы, расстояния)',1],
+[15,'Неравенства: логарифмические, показательные, смешанные',1],[16,'Финансовая математика: кредиты и вклады',2],
+[17,'Планиметрия: задача с доказательством и вычислением',2],[18,'Задача с параметром',2],[19,'Числа и их свойства',2]]},
+rus:{name:'Русский язык',t:[
+[1,'Информационная обработка письменных текстов: главная информация',0],[2,'Средства связи предложений в тексте',0],
+[3,'Лексическое значение слова',0],[4,'Орфоэпические нормы: постановка ударения',0],
+[5,'Лексические нормы: паронимы',0],[6,'Лексические нормы: лишнее слово, плеоназм, тавтология',0],
+[7,'Морфологические нормы: образование форм слов',0],[8,'Синтаксические нормы: построение предложений',0],
+[9,'Правописание корней',0],[10,'Правописание приставок',0],
+[11,'Правописание суффиксов (кроме -Н-/-НН-)',0],[12,'Правописание личных окончаний глаголов и суффиксов причастий',0],
+[13,'Слитное и раздельное написание НЕ и НИ',0],[14,'Слитное, дефисное, раздельное написание слов',0],
+[15,'Правописание -Н- и -НН- в словах разных частей речи',0],[16,'Знаки препинания: однородные члены и сложное предложение',1],
+[17,'Знаки препинания: обособленные члены предложения',1],[18,'Знаки препинания: вводные слова и обращения',1],
+[19,'Знаки препинания в сложноподчинённом предложении',1],[20,'Знаки препинания в сложном предложении с разными видами связи',1],
+[21,'Пунктуационный анализ',1],[22,'Смысловая и композиционная целостность текста',1],
+[23,'Функционально-смысловые типы речи',1],[24,'Лексика и фразеология: анализ текста',1],
+[25,'Средства связи предложений: анализ текста',1],[26,'Языковые средства выразительности: тропы и фигуры',2],
+[27,'Сочинение: проблема, комментарий, позиция автора, аргументы',2]]}
+};
+const M={1:['Ручной','Автокод',''],2:['Код + ручной','Автокод',''],3:['Таблицы','',''],4:['Ручной','','Код'],5:['Код','','Ручной'],
+6:['Ручной','Код','Автокод'],7:['Ручной','Код',''],8:['Код','','Ручной'],9:['Код','','Таблицы'],10:['Word','',''],
+11:['Код','','Ручной'],12:['Ручной','','Автокод'],13:['Код','Ручной',''],14:['Код','',''],15:['Код','Ручной',''],
+16:['Код + ручной','',''],17:['Код','','Таблицы'],18:['Таблицы','',''],19:['Автокод / ручной','','Таблицы'],
+20:['Автокод / ручной','','Таблицы'],21:['Автокод / ручной','','Таблицы'],22:['Таблицы','Код',''],23:['Код','',''],
+24:['Код','',''],25:['Код','',''],26:['Таблицы / код','',''],27:['Код','','Таблицы']};
+const mcls=s=>/[+\/]/.test(s)?'mx':s==='Ручной'?'mr':s==='Автокод'?'ma':s==='Код'?'mk':s==='Таблицы'?'mt':'mw';
+
+const KS=Object.keys(D),LV=['Базовый','Повышенный','Высокий'],ST=['Изучить','В работе','На автомате'],STN=['Красный','Жёлтый','Зелёный'];
+const TABS=[['home','Главная'],['ege','Трекер ЕГЭ'],['cal','Расписание'],['cpp','Шпаргалка C++'],['set','Настройки']];
+const DOW=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const KEY='ege10_tracker_v1';
+const F={};KS.forEach(k=>F[k]={f:-1,q:'',cs:false});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const td=()=>fmtD(new Date());
+const parseD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const startOfWeek=d=>{const x=new Date(d);const day=x.getDay();const diff=day===0?-6:1-day;x.setDate(x.getDate()+diff);return x};
+
+const mk=()=>{const s={theme:null,today:{date:td(),items:{}},d:{},cal:{},examDate:'2028-06-01'};
+  KS.forEach(k=>{s.d[k]={};D[k].t.forEach(t=>s.d[k][t[0]]={s:0,alg:'',err:[]})});return s};
+function merge(r){const b=mk();b.theme=r.theme==='dark'||r.theme==='light'?r.theme:null;
+  KS.forEach(k=>{for(const n in b.d[k]){const x=r.d&&r.d[k]&&r.d[k][n];if(!x)continue;
+    b.d[k][n]={s:[0,1,2].includes(x.s)?x.s:0,alg:String(x.alg!==undefined?x.alg:(x.n||'')),
+      err:Array.isArray(x.err)?x.err.filter(e=>e&&e.t).map(e=>({t:String(e.t).slice(0,300),done:!!e.done})):[]}}});
+  if(r.today&&r.today.date===td()&&r.today.items)b.today=r.today;
+  if(r.cal&&typeof r.cal==='object')b.cal=r.cal;
+  if(r.examDate&&/^\d{4}-\d{2}-\d{2}$/.test(r.examDate))b.examDate=r.examDate;
+  return b}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.d)return merge(r)}catch(e){}return mk()}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const calList=date=>{if(!Array.isArray(S.cal[date]))S.cal[date]=[];return S.cal[date]};
+
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+function stats(k){const cnt=[0,0,0],t=D[k].t.length;for(const n in S.d[k])cnt[S.d[k][n].s]++;
+  return{cnt,t,p:Math.round((cnt[2]+cnt[1]*.5)/t*100),g:cnt[2]/t*100,y:cnt[1]/t*100}}
+const barH=s=>`<div class="bar"><i class="g" style="width:${s.g}%"></i><i class="y" style="width:${s.y}%"></i></div>`;
+const tsk=(k,n)=>D[k].t.find(t=>t[0]==n);
+const hasN=x=>x.alg.trim()||x.err.length, cntN=x=>x.err.length+(x.alg.trim()?1:0);
+function md(s){if(!s.trim())return'';
+  return esc(s).split('```').map((p,i)=>i%2?`<pre>${p.replace(/^\n/,'')}</pre>`:
+    p.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')).join('')}
+function mth(n){const m=M[n];if(!m)return'';const pre=['','≈ ','✕ '],cl=['','mw2','mx2'];
+  return m.map((v,i)=>v?`<span class="m ${mcls(v)} ${cl[i]}" title="${['Лучший','Средний','Худший'][i]} способ">${pre[i]}${v}</span>`:'').join('')}
+const segH=s=>ST.map((l,i)=>`<button data-st="${i}" aria-pressed="${s===i}" aria-label="${STN[i]}: ${l.toLowerCase()}"><i class="dot d${i}"></i>${l}</button>`).join('');
+function applyTheme(){const t=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}
+
+function renderHome(){
+  const todayStr=td(), items=calList(todayStr);
+  const doneCnt=items.filter(x=>x.done).length;
+  const now=new Date(), ex=parseD(S.examDate||'2028-06-01');
+  const diffDays=Math.max(0,Math.ceil((ex-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000));
+  const totalPct=Math.round(KS.reduce((a,k)=>a+stats(k).p,0)/KS.length);
+
+  $('#v-home').innerHTML=`
+    <div class="hero">
+      <div class="box">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+          <h3>Задачи на сегодня</h3>
+          <span class="mu">${items.length?`Выполнено ${doneCnt} из ${items.length}`:'План пуст'}</span>
+        </div>
+        <div class="todo-add">
+          <input type="text" id="homeAddI" placeholder="Добавить дело на сегодня (Enter)..." maxlength="200">
+          <button class="btn ac sm" id="homeAddB">Добавить</button>
+        </div>
+        ${items.length?`<ul class="tlist">${items.map((it,i)=>`<li class="titem${it.done?' dn':''}" draggable="true" data-drag-d="${todayStr}" data-drag-i="${i}">
+          <span class="drag-h" title="Перетащить">⋮⋮</span>
+          <label><input type="checkbox" data-cd="${todayStr}" data-ci="${i}"${it.done?' checked':''}><span>${esc(it.t)}</span></label>
+          <button class="ic" data-del="${todayStr}" data-ci="${i}" aria-label="Удалить">✕</button>
+        </li>`).join('')}</ul>`:`<div class="mu" style="margin-top:14px">Пока задач нет.</div>`}
+      </div>
+      <div class="box cd-box">
+        <h3>До ЕГЭ</h3>
+        <div class="cd-num">${diffDays} <small style="font-size:1rem;color:var(--mu);font-weight:400">дн.</small></div>
+        <div class="mu">Ориентир: ${S.examDate}</div>
+        <div class="cd-bar">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:5px"><span class="mu">Общая готовность</span><strong>${totalPct}%</strong></div>
+          <div class="bar"><i class="g" style="width:${totalPct}%"></i></div>
+        </div>
+        <button class="btn sm" style="margin-top:14px;width:100%" data-tab="cal">Открыть расписание</button>
+      </div>
+    </div>
+
+    <div class="g3">${KS.map(k=>{const s=stats(k);
+      return`<div class="box" style="cursor:pointer" data-open-subj="${k}">
+        <h3>${D[k].name}</h3><div class="mu">Освоено ${s.cnt[2]} из ${s.t} тем</div>
+        <div class="pct">${s.p}<small>% готовности</small></div>${barH(s)}
+        <div class="cnts"><span><i class="dot d0"></i>${s.cnt[0]}</span><span><i class="dot d1"></i>${s.cnt[1]}</span><span><i class="dot d2"></i>${s.cnt[2]}</span></div>
+      </div>`}).join('')}</div>`;
+}
+
+let curSubj='inf';
+function renderEge(){
+  $('#v-ege').innerHTML=`
+    <div class="subtabs">${KS.map(k=>`<button data-subj="${k}" aria-pressed="${curSubj===k}">${D[k].name}</button>`).join('')}</div>
+    <div id="egeBody"></div>`;
+  renderSubjBody(curSubj);
+}
+function renderSubjBody(k){
+  const s=stats(k),nn=Object.values(S.d[k]).filter(hasN).length;
+  const ch=[['Все',-1,s.t],['Красные',0,s.cnt[0]],['Жёлтые',1,s.cnt[1]],['Зелёные',2,s.cnt[2]]];
+  $('#egeBody').innerHTML=`
+    <div class="head"><div><h2>${D[k].name}</h2><span class="mu">Освоено ${s.cnt[2]} из ${s.t} тем · в работе ${s.cnt[1]}</span></div><div class="pct">${s.p}<small>%</small></div></div>
+    ${barH(s)}
+    ${k==='inf'?'<p class="mu note">Способы решения: без значка — лучший, ≈ — средний, ✕ — худший (шпаргалка на 2027 год).</p>':''}
+    <div class="tb">
+      <div class="chips">
+        ${ch.map(c=>`<button class="chip" data-f="${k},${c[1]}" aria-pressed="${F[k].f===c[1]}">${c[0]} · ${c[2]}</button>`).join('')}
+        <button class="chip" data-cs="${k}" aria-pressed="${F[k].cs}">Шпаргалка по ошибкам · ${nn}</button>
+      </div>
+      <input type="search" id="q-${k}" value="${esc(F[k].q)}" placeholder="Поиск по теме или номеру" aria-label="Поиск по теме">
+    </div>
+    <div class="list" id="ls-${k}"></div>`;
+  renderList(k);
+}
+function cardH(t,k){const[n,name,lv]=t,x=S.d[k][n],c=cntN(x);
+  return`<article class="card s${x.s}" tabindex="0" data-k="${k}" data-n="${n}"><span class="num">${n}</span>
+  <div><h3>${esc(name)}</h3><div class="tags"><span class="lv l${lv}">${LV[lv]}</span>${k==='inf'?mth(n):''}</div></div>
+  <div class="seg" role="group" aria-label="Статус задания ${n}">${segH(x.s)}</div>
+  <button class="nb${c?' has':''}">${c?'Заметки • '+c:'+ Заметка'}</button></article>`}
+function ccH(t,k){const[n,name]=t,x=S.d[k][n];
+  return`<article class="cc" data-k="${k}" data-n="${n}"><div class="cch"><span class="num">${n}</span><h3>${esc(name)}</h3><i class="dot d${x.s}" title="${STN[x.s]}"></i></div>
+  ${x.alg.trim()?`<div class="view">${md(x.alg)}</div>`:''}
+  ${x.err.length?`<ul class="errs">${x.err.map(e=>`<li class="${e.done?'dn':''}">${esc(e.t)}</li>`).join('')}</ul>`:''}</article>`}
+function renderList(k){const q=F[k].q.trim().toLowerCase(),f=F[k].f,cs=F[k].cs;
+  const rows=D[k].t.filter(t=>{const x=S.d[k][t[0]];return(f<0||x.s===f)&&(!q||t[1].toLowerCase().includes(q)||String(t[0])===q)&&(!cs||hasN(x))});
+  const el=$('#ls-'+k);if(!el)return;
+  el.innerHTML=rows.length?rows.map(t=>cs?ccH(t,k):cardH(t,k)).join(''):
+    `<div class="empty">${cs?'Пока нет заданий с заметками. Откройте любое задание и добавьте алгоритм или типичные ошибки.':'Ничего не найдено. Измените фильтр или поисковый запрос.'}</div>`}
+
+let calView='week', calCursor=new Date(), selDate=td();
+function renderCal(){
+  const todayStr=td();
+  let title='';
+  if(calView==='week'){
+    const s=startOfWeek(calCursor), e=addDays(s,6);
+    title=`${s.getDate()} ${MONTHS[s.getMonth()].slice(0,3)} — ${e.getDate()} ${MONTHS[e.getMonth()].slice(0,3)}`;
+  } else {
+    title=`${MONTHS[calCursor.getMonth()]} ${calCursor.getFullYear()}`;
+  }
+  let body='';
+  if(calView==='week'){
+    const s=startOfWeek(calCursor);
+    body=`<div class="week-grid">${Array.from({length:7},(_,i)=>{
+      const d=addDays(s,i), ds=fmtD(d), items=calList(ds), isT=ds===todayStr;
+      return`<div class="day-col${isT?' today':''}">
+        <div class="day-hd"><strong>${DOW[i]}, ${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}</strong><span class="mu">${isT?'сегодня':(items.length?items.filter(x=>x.done).length+'/'+items.length:'')}</span></div>
+        <ul class="day-items">${items.map((it,idx)=>`<li class="di${it.done?' dn':''}" draggable="true" data-drag-d="${ds}" data-drag-i="${idx}">
+          <span class="drag-h" title="Перетащить">⋮⋮</span>
+          <input type="checkbox" data-cd="${ds}" data-ci="${idx}"${it.done?' checked':''}>
+          <span>${esc(it.t)}</span>
+          <button class="ic" data-del="${ds}" data-ci="${idx}" aria-label="Удалить">✕</button>
+        </li>`).join('')}</ul>
+        <div class="day-add">
+          <input type="text" data-add-d="${ds}" placeholder="+ задача (Enter)" maxlength="200">
+          <button class="btn sm" data-add-btn="${ds}">+</button>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  } else {
+    const y=calCursor.getFullYear(), m=calCursor.getMonth();
+    const first=new Date(y,m,1);
+    const start=startOfWeek(first);
+    const cells=Array.from({length:42},(_,i)=>addDays(start,i));
+    const selItems=calList(selDate);
+    body=`<div class="month-dow">${DOW.map(w=>`<div>${w}</div>`).join('')}</div>
+      <div class="month-grid">${cells.map(d=>{
+        const ds=fmtD(d), items=calList(ds), out=d.getMonth()!==m, isT=ds===todayStr, isSel=ds===selDate;
+        return`<div class="mcell${out?' out':''}${isT?' today':''}${isSel?' sel':''}" data-sel="${ds}">
+          <div class="mnum"><span>${d.getDate()}</span>${items.length?`<small class="mu">${items.filter(x=>x.done).length}/${items.length}</small>`:''}</div>
+          ${items.slice(0,2).map(it=>`<div class="mpill${it.done?' dn':''}">${esc(it.t)}</div>`).join('')}
+          ${items.length>2?`<div class="mu" style="font-size:.7rem">+${items.length-2} ещё</div>`:''}
+        </div>`;
+      }).join('')}</div>
+      <div class="box day-editor">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+          <h3>Задачи на ${selDate}</h3>
+          <span class="mu">${selItems.length?`Выполнено ${selItems.filter(x=>x.done).length} из ${selItems.length}`:'Пусто'}</span>
+        </div>
+        <div class="todo-add" style="margin-top:0">
+          <input type="text" data-add-d="${selDate}" placeholder="Новая задача на этот день (Enter)..." maxlength="200">
+          <button class="btn ac sm" data-add-btn="${selDate}">Добавить</button>
+        </div>
+        ${selItems.length?`<ul class="tlist">${selItems.map((it,idx)=>`<li class="titem${it.done?' dn':''}" draggable="true" data-drag-d="${selDate}" data-drag-i="${idx}">
+          <span class="drag-h" title="Перетащить">⋮⋮</span>
+          <label><input type="checkbox" data-cd="${selDate}" data-ci="${idx}"${it.done?' checked':''}><span>${esc(it.t)}</span></label>
+          <button class="ic" data-del="${selDate}" data-ci="${idx}" aria-label="Удалить">✕</button>
+        </li>`).join('')}</ul>`:''}
+      </div>`;
+  }
+
+  $('#v-cal').innerHTML=`
+    <div class="cal-top">
+      <div class="seg">
+        <button data-cview="week" aria-pressed="${calView==='week'}">Неделя</button>
+        <button data-cview="month" aria-pressed="${calView==='month'}">Месяц</button>
+      </div>
+      <div class="cal-nav">
+        <button class="btn sm" id="calPrev">←</button>
+        <h2>${title}</h2>
+        <button class="btn sm" id="calNext">→</button>
+        <button class="btn sm" id="calToday">Сегодня</button>
+      </div>
+    </div>
+    ${body}`;
+}
+
+/* ---------- Шпаргалка / Пособие по C++ ---------- */
+let curCpp='base';
+const CPP_CATS=[
+  ['base','База и ввод-вывод'],
+  ['stl','Контейнеры (STL)'],
+  ['alg','Сортировки и поиск'],
+  ['str','Строки и типы'],
+  ['math','Математика и биты']
+];
+
+const CPP_TPL=[
+'#include <iostream>',
+'using namespace std;',
+'',
+'int main() {',
+'    int n;',
+'    cin >> n;',
+'    cout << n << "\\n";',
+'    return 0;',
+'}'
+].join('\n');
+
+const CPP_FAST=[
+'ios::sync_with_stdio(false);',
+'cin.tie(nullptr);'
+].join('\n');
+
+function renderCpp(){
+  let body='';
+  if(curCpp==='base'){
+    body=`
+    <div class="cs-grid">
+      <div class="box cs-card">
+        <h3>Обычный стартовый шаблон <button class="btn sm" id="copyCppTpl">Копировать</button></h3>
+        <pre class="cs-pre">${esc(CPP_TPL)}</pre>
+        <p>Это обычный минимум, который работает везде. <code>\\n</code> переводит строку быстрее, чем <code>endl</code> (потому что <code>endl</code> каждый раз принудительно сбрасывает буфер вывода).</p>
+      </div>
+      <div class="box cs-card">
+        <h3>Зачем пишут sync_with_stdio и cin.tie?</h3>
+        <pre class="cs-pre">${esc(CPP_FAST)}</pre>
+        <p>Это <strong>ускоритель ввода-вывода</strong> для олимпиад, где на вход дают 100 000+ чисел и жёсткий лимит времени (1 секунда).</p>
+        <ul class="cs-list">
+          <li><code>ios::sync_with_stdio(false);</code><span>отключает синхронизацию <code>cin/cout</code> со старым сишным <code>scanf/printf</code> — ввод ускоряется в 3–5 раз.</span></li>
+          <li><code>cin.tie(nullptr);</code><span>отвязывает <code>cin</code> от <code>cout</code>, чтобы программа не сбрасывала вывод перед каждым чтением.</span></li>
+        </ul>
+        <p class="mu" style="margin-top:8px">На обычных задачах и ЕГЭ это не обязательно, но в олимпиадном коде встречается почти в каждом решении.</p>
+      </div>
+      <div class="box cs-card">
+        <h3>Типы данных (vs Python)</h3>
+        <p>В отличие от Python, в C++ тип переменной задаётся заранее — от этого зависит, сколько памяти она занимает и какое максимальное число в неё влезет.</p>
+        <ul class="cs-list">
+          <li><code>int</code><span>целое до ~2·10⁹ (32 бита). Если ответ может быть больше — будет переполнение!</span></li>
+          <li><code>long long</code><span>целое до ~9·10¹⁸ (64 бита). В олимпиадах безопаснее брать его по умолчанию.</span></li>
+          <li><code>double</code><span>дробное число (точность ~15 знаков).</span></li>
+          <li><code>char</code><span>один символ в одинарных кавычках: <code>'a'</code>, <code>'5'</code>.</span></li>
+          <li><code>bool</code><span><code>true</code> или <code>false</code>.</span></li>
+        </ul>
+      </div>
+      <div class="box cs-card">
+        <h3>Циклы и условия</h3>
+        <pre class="cs-pre">for (int i = 0; i &lt; n; i++) {
+    // классический цикл (i = 0..n-1)
+}
+for (auto x : a) {
+    // как "for x in a:" в Python
+}
+if (x &gt; 0 &amp;&amp; y != 0) { ... }  // and
+if (x == 1 || y == 2) { ... } // or</pre>
+      </div>
+    </div>`;
+  } else if(curCpp==='stl'){
+    body=`
+    <div class="cs-grid">
+      <div class="box cs-card">
+        <h3>vector — динамический массив (как list)</h3>
+        <p>Главный контейнер в C++. Умеет расширяться, хранить элементы подряд в памяти и быстро обращаться по индексу <code>a[i]</code>.</p>
+        <ul class="cs-list">
+          <li><code>vector&lt;int&gt; a;</code><span>пустой вектор</span></li>
+          <li><code>vector&lt;int&gt; a(n, 0);</code><span>вектор из n нулей</span></li>
+          <li><code>a.push_back(x);</code><span>добавить в конец (<code>append</code>)</span></li>
+          <li><code>a.pop_back();</code><span>удалить последний (<code>pop</code>)</span></li>
+          <li><code>a.size()</code><span>размер. Лучше писать <code>(int)a.size()</code></span></li>
+          <li><code>a.empty()</code><span>true, если пустой</span></li>
+          <li><code>a.back() / a.front()</code><span>последний / первый элемент</span></li>
+          <li><code>a.clear();</code><span>очистить</span></li>
+        </ul>
+      </div>
+      <div class="box cs-card">
+        <h3>set и unordered_set (множества)</h3>
+        <p>Хранят только <strong>уникальные</strong> элементы. В обычном <code>set</code> они автоматически отсортированы (работает за <code>O(log N)</code>), а в <code>unordered_set</code> — нет, но в среднем быстрее (<code>O(1)</code>).</p>
+        <ul class="cs-list">
+          <li><code>set&lt;int&gt; s;</code><span>объявление</span></li>
+          <li><code>s.insert(x);</code><span>добавить (<code>add</code>)</span></li>
+          <li><code>s.erase(x);</code><span>удалить (<code>remove</code>)</span></li>
+          <li><code>s.count(x)</code><span>1 если есть, иначе 0</span></li>
+          <li><code>*s.begin() / *s.rbegin()</code><span>минимум / максимум в set</span></li>
+          <li><code>s.lower_bound(x)</code><span>первый элемент ≥ x</span></li>
+        </ul>
+      </div>
+      <div class="box cs-card">
+        <h3>map и unordered_map (словари)</h3>
+        <p>Полный аналог <code>dict</code> из Python. Удобно считать частоты элементов: если ключа ещё нет, <code>mp[k]</code> автоматически создаётся со значением <code>0</code>.</p>
+        <pre class="cs-pre">map&lt;string, int&gt; mp;
+mp["cat"]++; // сразу станет 1
+if (mp.count("dog")) { ... }
+for (auto [key, val] : mp) {
+    cout &lt;&lt; key &lt;&lt; ": " &lt;&lt; val &lt;&lt; "\\n";
+}</pre>
+      </div>
+      <div class="box cs-card">
+        <h3>pair (пара значений)</h3>
+        <p>Нужен, когда хочется положить в один вектор пару чисел, например <code>(вес, индекс)</code> или координаты точки.</p>
+        <ul class="cs-list">
+          <li><code>pair&lt;int, int&gt; p = {1, 5};</code><span>создание</span></li>
+          <li><code>p.first / p.second</code><span>первое / второе поле</span></li>
+          <li><code>vector&lt;pair&lt;int,int&gt;&gt; a;</code><span>сортируется сначала по <code>first</code>, потом по <code>second</code></span></li>
+        </ul>
+      </div>
+    </div>`;
+  } else if(curCpp==='alg'){
+    body=`
+    <div class="cs-grid">
+      <div class="box cs-card">
+        <h3>sort, reverse, min/max</h3>
+        <p>Стандартные алгоритмы из <code>&lt;algorithm&gt;</code> работают с диапазоном итераторов <code>(начало, конец)</code>.</p>
+        <ul class="cs-list">
+          <li><code>sort(a.begin(), a.end());</code><span>по возрастанию, <code>O(N log N)</code></span></li>
+          <li><code>sort(a.rbegin(), a.rend());</code><span>по убыванию</span></li>
+          <li><code>reverse(a.begin(), a.end());</code><span>развернуть вектор или строку</span></li>
+          <li><code>*max_element(a.begin(), a.end())</code><span>максимальный элемент</span></li>
+          <li><code>*min_element(a.begin(), a.end())</code><span>минимальный элемент</span></li>
+          <li><code>swap(x, y);</code><span>поменять местами</span></li>
+        </ul>
+      </div>
+      <div class="box cs-card">
+        <h3>Бинарный поиск в отсортированном массиве</h3>
+        <p>Чтобы не писать бинпоиск руками там, где нужно просто найти границу в массиве:</p>
+        <ul class="cs-list">
+          <li><code>lower_bound(a.begin(), a.end(), x)</code><span>итератор на первый элемент <strong>≥ x</strong></span></li>
+          <li><code>upper_bound(a.begin(), a.end(), x)</code><span>итератор на первый элемент <strong>&gt; x</strong></span></li>
+        </ul>
+        <pre class="cs-pre">// индекс первого элемента >= x:
+int idx = lower_bound(a.begin(), a.end(), x) - a.begin();
+// если idx == a.size(), такого элемента нет</pre>
+      </div>
+      <div class="box cs-card">
+        <h3>Классический бинпоиск по ответу</h3>
+        <p>Когда нужно найти минимальное или максимальное число, при котором условие <code>ok(mid)</code> выполняется:</p>
+        <pre class="cs-pre">long long l = 0, r = 1e9;
+while (r - l &gt; 1) {
+    long long mid = (l + r) / 2;
+    if (ok(mid)) r = mid;
+    else l = mid;
+}
+// ответ лежит в r (или l)</pre>
+      </div>
+    </div>`;
+  } else if(curCpp==='str'){
+    body=`
+    <div class="cs-grid">
+      <div class="box cs-card">
+        <h3>Строки (string)</h3>
+        <p>В отличие от Python, строки в C++ <strong>изменяемые</strong> — можно делать <code>s[0] = 'A';</code> и дописывать символы через <code>push_back</code>.</p>
+        <ul class="cs-list">
+          <li><code>string s; cin &gt;&gt; s;</code><span>читает до первого пробела</span></li>
+          <li><code>getline(cin, s);</code><span>читает всю строку с пробелами</span></li>
+          <li><code>s.size()</code><span>длина строки</span></li>
+          <li><code>s.substr(pos, len)</code><span>подстрока с <code>pos</code> длиной <code>len</code> (не до индекса!)</span></li>
+          <li><code>s.find("ab")</code><span>индекс вхождения или <code>string::npos</code></span></li>
+          <li><code>s += 'x';</code><span>дописать символ в конец</span></li>
+        </ul>
+      </div>
+      <div class="box cs-card">
+        <h3>Преобразование число ↔ строка</h3>
+        <ul class="cs-list">
+          <li><code>to_string(123)</code><span>число → <code>"123"</code></span></li>
+          <li><code>stoi("123")</code><span>строка → <code>int</code></span></li>
+          <li><code>stoll("123456789012")</code><span>строка → <code>long long</code></span></li>
+          <li><code>c - '0'</code><span>символ цифры <code>'7'</code> → число <code>7</code></span></li>
+          <li><code>(char)('0' + 7)</code><span>число <code>7</code> → символ <code>'7'</code></span></li>
+        </ul>
+      </div>
+    </div>`;
+  } else if(curCpp==='math'){
+    body=`
+    <div class="cs-grid">
+      <div class="box cs-card">
+        <h3>Математика и деление</h3>
+        <ul class="cs-list">
+          <li><code>7 / 2 == 3</code><span>целочисленное деление (как <code>//</code> в Python)</span></li>
+          <li><code>(a + b - 1) / b</code><span>деление с округлением вверх для положительных</span></li>
+          <li><code>abs(x)</code><span>модуль числа</span></li>
+          <li><code>gcd(a, b) / lcm(a, b)</code><span>НОД и НОК (C++17, заголовок <code>&lt;numeric&gt;</code>)</span></li>
+          <li><code>sqrt(x)</code><span>квадратный корень (возвращает double)</span></li>
+        </ul>
+      </div>
+      <div class="box cs-card">
+        <h3>Побитовые операции (часто в олимпиадах и ЕГЭ)</h3>
+        <ul class="cs-list">
+          <li><code>1LL &lt;&lt; k</code><span>это 2ᵏ (обязательно <code>1LL</code> для k ≥ 31)</span></li>
+          <li><code>(x &gt;&gt; k) &amp; 1</code><span>узнать k-й бит числа x</span></li>
+          <li><code>__builtin_popcountll(x)</code><span>сколько единиц в двоичной записи x</span></li>
+          <li><code>a &amp; b</code><span>побитовое И (AND)</span></li>
+          <li><code>a | b</code><span>побитовое ИЛИ (OR)</span></li>
+          <li><code>a ^ b</code><span>исключающее ИЛИ (XOR)</span></li>
+        </ul>
+      </div>
+    </div>`;
+  }
+
+  $('#v-cpp').innerHTML=`
+    <div class="head">
+      <div><h2>Пособие и шпаргалка по C++</h2><span class="mu">Разделено по темам с короткими пояснениями</span></div>
+    </div>
+    <div class="subtabs">${CPP_CATS.map(c=>`<button data-cpp="${c[0]}" aria-pressed="${curCpp===c[0]}">${c[1]}</button>`).join('')}</div>
+    ${body}
+  `;
+}
+
+function renderSet(){
+  const isDark=document.documentElement.dataset.theme==='dark';
+  $('#v-set').innerHTML=`
+    <div class="box" style="max-width:680px">
+      <h2 style="font-size:1.3rem;margin-bottom:6px">Настройки</h2>
+      <p class="mu" style="margin-top:0">Управление внешним видом, датой экзамена и резервным копированием данных.</p>
+
+      <div class="set-row">
+        <div><h4>Оформление</h4><div class="mu">Переключение светлой и тёмной темы</div></div>
+        <button class="btn" id="bTh">${isDark?'Включить светлую тему':'Включить тёмную тему'}</button>
+      </div>
+
+      <div class="set-row">
+        <div><h4>Дата ЕГЭ (для отсчёта на Главной)</h4><div class="mu">По умолчанию — 1 июня 2028 года</div></div>
+        <input type="date" id="examDateIn" value="${S.examDate}" class="btn">
+      </div>
+
+      <div class="set-row">
+        <div><h4>Экспорт данных</h4><div class="mu">Сохранить весь прогресс, заметки и расписание в JSON</div></div>
+        <button class="btn" id="bExp">Экспорт JSON</button>
+      </div>
+
+      <div class="set-row">
+        <div><h4>Импорт данных</h4><div class="mu">Загрузить резервную копию из файла JSON</div></div>
+        <button class="btn" id="bImp">Импорт JSON</button>
+      </div>
+
+      <div class="set-row">
+        <div><h4>Сброс данных</h4><div class="mu">Удалить весь прогресс, заметки и задачи расписания</div></div>
+        <button class="btn dg" id="bRes">Сбросить всё</button>
+      </div>
+    </div>`;
+}
+
+let DR=null,E=false;const dr=$('#dr');
+function openDr(k,n){DR={k,n};dr.dataset.k=k;dr.dataset.n=n;const x=S.d[k][n];E=!x.alg.trim();
+  $('#drK').textContent=D[k].name+' · задание '+n;$('#drT').textContent=tsk(k,n)[1];$('#algE').value=x.alg;renderDr();
+  dr.classList.add('on');$('#ov').classList.add('on');dr.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  setTimeout(()=>(E?$('#algE'):$('#errI')).focus(),60)}
+function renderDr(){const x=S.d[DR.k][DR.n];
+  $('#drSeg').innerHTML=segH(x.s);$('#algE').hidden=!E;$('#algV').hidden=E;$('#algB').textContent=E?'Готово':'Править';
+  $('#algV').innerHTML=md(x.alg)||'<span class="mu">Пока пусто. Нажмите «Править».</span>';
+  $('#errL').innerHTML=x.err.map((e,i)=>`<li class="${e.done?'dn':''}"><label><input type="checkbox" data-ei="${i}"${e.done?' checked':''}><span>${esc(e.t)}</span></label><button class="ic" data-ed="${i}" aria-label="Удалить пункт">✕</button></li>`).join('')}
+function closeDr(){if(!DR)return;DR=null;dr.classList.remove('on');$('#ov').classList.remove('on');dr.setAttribute('aria-hidden','true');document.body.style.overflow='';rf()}
+
+let pSec=25*60, pWork=true, pInt=null;
+function updPomo(){
+  const m=String(Math.floor(pSec/60)).padStart(2,'0'), s=String(pSec%60).padStart(2,'0');
+  $('#pTime').textContent=`${m}:${s}`;
+  $('#pMode').textContent=pWork?'Фокус':'Отдых';
+  $('#pToggle').textContent=pInt?'⏸':'▶';
+  $('#pomo').classList.toggle('run',!!pInt);
+}
+$('#pToggle').onclick=()=>{
+  if(pInt){clearInterval(pInt);pInt=null;updPomo();return}
+  pInt=setInterval(()=>{
+    pSec--;
+    if(pSec<=0){clearInterval(pInt);pInt=null;pWork=!pWork;pSec=(pWork?25:5)*60;toast(pWork?'Перерыв окончен — за работу!':'Отлично! Время 5-минутного отдыха')}
+    updPomo();
+  },1000);updPomo();
+};
+$('#pReset').onclick=()=>{clearInterval(pInt);pInt=null;pSec=(pWork?25:5)*60;updPomo()};
+$('#pMode').onclick=()=>{clearInterval(pInt);pInt=null;pWork=!pWork;pSec=(pWork?25:5)*60;updPomo()};
+
+let cur='home';
+const buildNav=()=>{$('#nav').innerHTML=TABS.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="false">${t[1]}</button>`).join('')};
+function show(tab){cur=tab;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  TABS.forEach(t=>{$('#v-'+t[0]).hidden=t[0]!==tab});rf();scrollTo({top:0})}
+const rf=()=>{if(cur==='home')renderHome();else if(cur==='ege')renderEge();else if(cur==='cal')renderCal();else if(cur==='cpp')renderCpp();else renderSet()};
+
+function addCalTask(date,text){
+  const v=text.trim();if(!v)return;
+  calList(date).push({t:v,done:false});save();rf();
+}
+
+/* ---------- Drag and Drop для задач ---------- */
+let dragSrc=null;
+document.addEventListener('dragstart',e=>{
+  const el=e.target.closest('[data-drag-d]');
+  if(!el)return;
+  dragSrc={d:el.dataset.dragD,i:+el.dataset.dragI};
+  el.classList.add('dragging');
+  e.dataTransfer.effectAllowed='move';
+  e.dataTransfer.setData('text/plain','move');
+});
+document.addEventListener('dragend',()=>{
+  document.querySelectorAll('.dragging,.drag-over').forEach(x=>x.classList.remove('dragging','drag-over'));
+  dragSrc=null;
+});
+document.addEventListener('dragover',e=>{
+  const el=e.target.closest('[data-drag-d]');
+  if(!el||!dragSrc)return;
+  e.preventDefault();
+  document.querySelectorAll('.drag-over').forEach(x=>x.classList.remove('drag-over'));
+  el.classList.add('drag-over');
+});
+document.addEventListener('drop',e=>{
+  const el=e.target.closest('[data-drag-d]');
+  if(!el||!dragSrc)return;
+  e.preventDefault();
+  const tdDate=el.dataset.dragD, tdIdx=+el.dataset.dragI;
+  if(dragSrc.d===tdDate&&dragSrc.i===tdIdx)return;
+  const fromList=calList(dragSrc.d);
+  const [moved]=fromList.splice(dragSrc.i,1);
+  const toList=calList(tdDate);
+  let insertIdx=tdIdx;
+  if(dragSrc.d===tdDate&&dragSrc.i<tdIdx)insertIdx=tdIdx-1;
+  toList.splice(insertIdx,0,moved);
+  save();dragSrc=null;rf();
+});
+
+document.addEventListener('click',e=>{const t=e.target,b=t.closest('button'),d=b?b.dataset:{};
+  if(b){
+    if(d.tab)return show(d.tab);
+    if(d.subj){curSubj=d.subj;return renderEge()}
+    if(d.cpp){curCpp=d.cpp;return renderCpp()}
+    if(d.go){const[k,n]=d.go.split(',');return openDr(k,+n)}
+    if(d.f){const[k,f]=d.f.split(',');F[k].f=+f;return renderSubjBody(k)}
+    if(d.cs){F[d.cs].cs=!F[d.cs].cs;return renderSubjBody(d.cs)}
+    if(b.id==='drX')return closeDr();
+    if(b.id==='algB'){E=!E;renderDr();if(E)$('#algE').focus();return}
+    if(d.ed!==undefined){S.d[DR.k][DR.n].err.splice(+d.ed,1);save();return renderDr()}
+    if(d.st!==undefined){const h=b.closest('[data-n]'),k=h.dataset.k,n=+h.dataset.n;S.d[k][n].s=+d.st;save();
+      return h===dr?renderDr():renderSubjBody(k)}
+    if(b.id==='homeAddB'){const inp=$('#homeAddI');addCalTask(td(),inp.value);return}
+    if(d.addBtn){const inp=document.querySelector(`[data-add-d="${d.addBtn}"]`);if(inp)addCalTask(d.addBtn,inp.value);return}
+    if(d.del!==undefined){e.stopPropagation();calList(d.del).splice(+d.ci,1);save();return rf()}
+    if(d.cview){calView=d.cview;return renderCal()}
+    if(b.id==='calPrev'){calView==='week'?calCursor.setDate(calCursor.getDate()-7):calCursor.setMonth(calCursor.getMonth()-1);return renderCal()}
+    if(b.id==='calNext'){calView==='week'?calCursor.setDate(calCursor.getDate()+7):calCursor.setMonth(calCursor.getMonth()+1);return renderCal()}
+    if(b.id==='calToday'){calCursor=new Date();selDate=td();return renderCal()}
+    if(b.id==='copyCppTpl'){navigator.clipboard?.writeText(CPP_TPL).then(()=>toast('Шаблон скопирован')).catch(()=>toast('Выделите и скопируйте вручную'));return}
+    if(b.id==='bTh'){S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();applyTheme();return renderSet()}
+    if(b.id==='bExp'){
+      const data=JSON.stringify({app:'ege10-tracker',version:3,exported:new Date().toISOString(),theme:S.theme,examDate:S.examDate,d:S.d,cal:S.cal},null,2);
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+      a.download='ege-tracker-'+td()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return toast('Файл сохранён');
+    }
+    if(b.id==='bImp')return $('#fIn').click();
+    if(b.id==='bRes'){
+      if(!confirm('Сбросить весь прогресс, заметки и расписание? Это действие нельзя отменить.'))return;
+      closeDr();const th=S.theme;S=mk();S.theme=th;save();KS.forEach(k=>{F[k]={f:-1,q:'',cs:false}});rf();return toast('Данные сброшены');
+    }
+  }
+  const openSubj=t.closest('[data-open-subj]');
+  if(openSubj){curSubj=openSubj.dataset.openSubj;return show('ege')}
+  const mcell=t.closest('.mcell');
+  if(mcell){selDate=mcell.dataset.sel;return renderCal()}
+  if(t.id==='ov')return closeDr();
+  const c=t.closest('.card,.cc');if(c&&!t.closest('.seg'))openDr(c.dataset.k,+c.dataset.n)});
+
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.ei!==undefined){S.d[DR.k][DR.n].err[+d.ei].done=t.checked;save();return renderDr()}
+  if(d.cd!==undefined){const it=calList(d.cd)[+d.ci];if(it){it.done=t.checked;save();rf()}return}
+  if(t.id==='examDateIn'&&t.value){S.examDate=t.value;save();toast('Дата сохранена')}
+});
+
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.type==='search'){const k=t.id.slice(2);F[k].q=t.value;renderList(k)}
+  if(t.id==='algE'){S.d[DR.k][DR.n].alg=t.value;save()}});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeDr();
+  if(e.key==='Enter'&&e.target.id==='errI'){const v=e.target.value.trim();if(!v)return;
+    S.d[DR.k][DR.n].err.push({t:v,done:false});save();e.target.value='';renderDr()}
+  if(e.key==='Enter'&&e.target.id==='homeAddI'){addCalTask(td(),e.target.value)}
+  if(e.key==='Enter'&&e.target.dataset.addD){addCalTask(e.target.dataset.addD,e.target.value)}
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')&&e.target===document.activeElement){e.preventDefault();openDr(e.target.dataset.k,+e.target.dataset.n)}});
+
+$('#fIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j.d!=='object')throw 0;
+    if(!confirm('Заменить текущий прогресс данными из файла?'))return;
+    closeDr();S=merge(j);save();applyTheme();rf();toast('Прогресс импортирован')}
+    catch(err){toast('Не удалось прочитать файл: нужен JSON, экспортированный из этого трекера')}};
+  r.readAsText(f);e.target.value=''};
+
+applyTheme();buildNav();updPomo();show('home');
+} catch(err) {
+  document.body.innerHTML = '<pre style="padding:24px;color:#d8574f;font-family:monospace;white-space:pre-wrap">Ошибка запуска:\n' + (err && err.stack ? err.stack : err) + '</pre>';
+}
+</script>
+</body>
+</html>
