@@ -49,6 +49,9 @@ main{padding-top:24px;padding-bottom:60px}
 .d0{background:var(--r)}.d1{background:var(--y)}.d2{background:var(--g)}
 
 .hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:14px;margin-bottom:18px;align-items:stretch}
+.day-switch{display:inline-flex;background:var(--sf2);border-radius:8px;padding:2px;gap:2px}
+.day-switch button{border:0;background:none;border-radius:6px;padding:4px 10px;font-size:.82rem;color:var(--mu);font-weight:500}
+.day-switch button[aria-pressed=true]{background:var(--sf);color:var(--tx);box-shadow:0 0 0 1px var(--ln)}
 .todo-add{display:flex;gap:8px;margin-top:12px}
 .todo-add input{flex:1;background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:7px 11px;min-width:0}
 .tlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;min-width:0}
@@ -61,6 +64,7 @@ main{padding-top:24px;padding-bottom:60px}
 .titem label span{flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word}
 .titem input[type=checkbox]{accent-color:var(--g);width:17px;height:17px;flex:none;margin-top:2px}
 .titem.dn span{color:var(--mu);text-decoration:line-through}
+.rec-badge{font-size:.7rem;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:5px;padding:0 5px;white-space:nowrap;align-self:center;flex:none}
 .cd-box{display:flex;flex-direction:column}
 .cd-num{font-size:2.2rem;font-weight:700;color:var(--ac);line-height:1.1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
 .cd-bar{margin-top:12px}
@@ -83,6 +87,19 @@ main{padding-top:24px;padding-bottom:60px}
 .di.dn span{color:var(--mu);text-decoration:line-through}
 .day-add{display:flex;gap:5px}
 .day-add input{flex:1;min-width:0;background:var(--sf2);border:1px solid var(--ln);border-radius:6px;padding:5px 8px;font-size:.84rem}
+
+/* Повторяющиеся задачи */
+.rec-box{margin-top:16px}
+.rec-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.rec-form input[type=text]{flex:1 1 200px;background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:7px 11px;min-width:0}
+.dow-pick{display:flex;gap:4px;flex-wrap:wrap}
+.dow-btn{border:1px solid var(--ln);background:var(--sf2);border-radius:6px;padding:5px 9px;font-size:.82rem;color:var(--mu);font-weight:500}
+.dow-btn[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.rec-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.rec-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:8px 12px}
+.rec-row strong{flex:1 1 160px;font-weight:500;font-size:.92rem;overflow-wrap:anywhere}
+.rec-days{display:flex;gap:4px;flex-wrap:wrap}
+.rec-days span{font-size:.76rem;padding:2px 6px;border-radius:5px;background:var(--sf);border:1px solid var(--ln);color:var(--mu)}
 
 .month-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;text-align:center;font-size:.78rem;color:var(--mu);font-weight:600}
 .month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -281,6 +298,7 @@ const mcls=s=>/[+\/]/.test(s)?'mx':s==='Ручной'?'mr':s==='Автокод'?
 const KS=Object.keys(D),LV=['Базовый','Повышенный','Высокий'],ST=['Изучить','В работе','На автомате'],STN=['Красный','Жёлтый','Зелёный'];
 const TABS=[['home','Главная'],['ege','Трекер ЕГЭ'],['cal','Расписание'],['cpp','Шпаргалка C++'],['set','Настройки']];
 const DOW=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const DOW_NUM=[1,2,3,4,5,6,0]; // JS getDay() для Пн..Вс
 const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const KEY='ege10_tracker_v1';
 const F={};KS.forEach(k=>F[k]={f:-1,q:'',cs:false});
@@ -289,11 +307,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const td=()=>fmtD(new Date());
+const tmrw=()=>fmtD(addDays(new Date(),1));
 const parseD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const startOfWeek=d=>{const x=new Date(d);const day=x.getDay();const diff=day===0?-6:1-day;x.setDate(x.getDate()+diff);return x};
 
-const mk=()=>{const s={theme:null,today:{date:td(),items:{}},d:{},cal:{},examDate:'2028-06-01'};
+const mk=()=>{const s={theme:null,today:{date:td(),items:{}},d:{},cal:{},rec:[],examDate:'2028-06-01'};
   KS.forEach(k=>{s.d[k]={};D[k].t.forEach(t=>s.d[k][t[0]]={s:0,alg:'',err:[]})});return s};
 function merge(r){const b=mk();b.theme=r.theme==='dark'||r.theme==='light'?r.theme:null;
   KS.forEach(k=>{for(const n in b.d[k]){const x=r.d&&r.d[k]&&r.d[k][n];if(!x)continue;
@@ -301,12 +320,33 @@ function merge(r){const b=mk();b.theme=r.theme==='dark'||r.theme==='light'?r.the
       err:Array.isArray(x.err)?x.err.filter(e=>e&&e.t).map(e=>({t:String(e.t).slice(0,300),done:!!e.done})):[]}}});
   if(r.today&&r.today.date===td()&&r.today.items)b.today=r.today;
   if(r.cal&&typeof r.cal==='object')b.cal=r.cal;
+  if(Array.isArray(r.rec))b.rec=r.rec.filter(x=>x&&x.id&&x.t&&Array.isArray(x.days)).map(x=>({
+    id:String(x.id),t:String(x.t).slice(0,200),days:x.days.filter(d=>d>=0&&d<=6)
+  }));
   if(r.examDate&&/^\d{4}-\d{2}-\d{2}$/.test(r.examDate))b.examDate=r.examDate;
   return b}
 function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.d)return merge(r)}catch(e){}return mk()}
 let S=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const calList=date=>{if(!Array.isArray(S.cal[date]))S.cal[date]=[];return S.cal[date]};
+
+/* ---------- Автоподстановка повторяющихся задач в конкретный день ---------- */
+function syncRec(dateStr){
+  if(!S.rec.length)return calList(dateStr);
+  const dow=parseD(dateStr).getDay();
+  const list=calList(dateStr);
+  let changed=false;
+  S.rec.forEach(rule=>{
+    if(rule.days.includes(dow)){
+      if(!list.some(it=>it.rid===rule.id)){
+        list.push({t:rule.t,done:false,rid:rule.id});
+        changed=true;
+      }
+    }
+  });
+  if(changed)save();
+  return list;
+}
 
 let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
 function stats(k){const cnt=[0,0,0],t=D[k].t.length;for(const n in S.d[k])cnt[S.d[k][n].s]++;
@@ -322,9 +362,14 @@ function mth(n){const m=M[n];if(!m)return'';const pre=['','≈ ','✕ '],cl=['',
 const segH=s=>ST.map((l,i)=>`<button data-st="${i}" aria-pressed="${s===i}" aria-label="${STN[i]}: ${l.toLowerCase()}"><i class="dot d${i}"></i>${l}</button>`).join('');
 function applyTheme(){const t=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}
 
+/* ---------- Главная: Сегодня / Завтра ---------- */
+let homeDay='today';
 function renderHome(){
-  const todayStr=td(), items=calList(todayStr);
+  const targetStr=homeDay==='today'?td():tmrw();
+  const items=syncRec(targetStr);
   const doneCnt=items.filter(x=>x.done).length;
+  const dObj=parseD(targetStr);
+  const dayLabel=`${dObj.getDate()} ${MONTHS[dObj.getMonth()].slice(0,3)}`;
   const now=new Date(), ex=parseD(S.examDate||'2028-06-01');
   const diffDays=Math.max(0,Math.ceil((ex-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000));
   const totalPct=Math.round(KS.reduce((a,k)=>a+stats(k).p,0)/KS.length);
@@ -332,18 +377,25 @@ function renderHome(){
   $('#v-home').innerHTML=`
     <div class="hero">
       <div class="box">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-          <h3>Задачи на сегодня</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <h3>${homeDay==='today'?'Задачи на сегодня':'Задачи на завтра'}</h3>
+            <div class="day-switch">
+              <button data-hday="today" aria-pressed="${homeDay==='today'}">Сегодня</button>
+              <button data-hday="tomorrow" aria-pressed="${homeDay==='tomorrow'}">Завтра</button>
+            </div>
+          </div>
           <span class="mu">${items.length?`Выполнено ${doneCnt} из ${items.length}`:'План пуст'}</span>
         </div>
         <div class="todo-add">
-          <input type="text" id="homeAddI" placeholder="Добавить дело на сегодня (Enter)..." maxlength="200">
+          <input type="text" id="homeAddI" placeholder="Добавить задачу на ${homeDay==='today'?'сегодня':'завтра'} (Enter)..." maxlength="200">
           <button class="btn ac sm" id="homeAddB">Добавить</button>
         </div>
-        ${items.length?`<ul class="tlist">${items.map((it,i)=>`<li class="titem${it.done?' dn':''}" draggable="true" data-drag-d="${todayStr}" data-drag-i="${i}">
+        ${items.length?`<ul class="tlist">${items.map((it,i)=>`<li class="titem${it.done?' dn':''}" draggable="true" data-drag-d="${targetStr}" data-drag-i="${i}">
           <span class="drag-h" title="Перетащить">⋮⋮</span>
-          <label><input type="checkbox" data-cd="${todayStr}" data-ci="${i}"${it.done?' checked':''}><span>${esc(it.t)}</span></label>
-          <button class="ic" data-del="${todayStr}" data-ci="${i}" aria-label="Удалить">✕</button>
+          <label><input type="checkbox" data-cd="${targetStr}" data-ci="${i}"${it.done?' checked':''}><span>${esc(it.t)}</span></label>
+          ${it.rid?'<span class="rec-badge" title="Повторяющаяся задача">↻</span>':''}
+          <button class="ic" data-del="${targetStr}" data-ci="${i}" aria-label="Удалить">✕</button>
         </li>`).join('')}</ul>`:`<div class="mu" style="margin-top:14px">Пока задач нет.</div>`}
       </div>
       <div class="box cd-box">
@@ -405,7 +457,29 @@ function renderList(k){const q=F[k].q.trim().toLowerCase(),f=F[k].f,cs=F[k].cs;
   el.innerHTML=rows.length?rows.map(t=>cs?ccH(t,k):cardH(t,k)).join(''):
     `<div class="empty">${cs?'Пока нет заданий с заметками. Откройте любое задание и добавьте алгоритм или типичные ошибки.':'Ничего не найдено. Измените фильтр или поисковый запрос.'}</div>`}
 
+/* ---------- Расписание + Повторяющиеся задачи ---------- */
 let calView='week', calCursor=new Date(), selDate=td();
+let recDraftDays=[1,3,5]; // Пн, Ср, Пт по умолчанию
+
+function renderRecBox(){
+  return`<div class="box rec-box">
+    <h3>Повторяющиеся задачи (авторасписание)</h3>
+    <div class="mu">Например: «Проф. мат» по Пн, Ср, Пт — такие задачи сами появляются в нужные дни на Главной и в Расписании.</div>
+    <div class="rec-form">
+      <input type="text" id="recText" placeholder="Название, например: Проф. мат" maxlength="200">
+      <div class="dow-pick">
+        ${DOW.map((lbl,i)=>`<button type="button" class="dow-btn" data-rdow="${DOW_NUM[i]}" aria-pressed="${recDraftDays.includes(DOW_NUM[i])}">${lbl}</button>`).join('')}
+      </div>
+      <button class="btn ac sm" id="recAdd">Добавить повтор</button>
+    </div>
+    ${S.rec.length?`<ul class="rec-list">${S.rec.map(r=>`<li class="rec-row">
+      <strong>${esc(r.t)}</strong>
+      <div class="rec-days">${DOW.filter((_,i)=>r.days.includes(DOW_NUM[i])).map(lbl=>`<span>${lbl}</span>`).join('')}</div>
+      <button class="ic" data-rdel="${esc(r.id)}" aria-label="Удалить правило">✕</button>
+    </li>`).join('')}</ul>`:`<div class="mu" style="margin-top:10px">Пока нет повторяющихся задач.</div>`}
+  </div>`;
+}
+
 function renderCal(){
   const todayStr=td();
   let title='';
@@ -419,13 +493,14 @@ function renderCal(){
   if(calView==='week'){
     const s=startOfWeek(calCursor);
     body=`<div class="week-grid">${Array.from({length:7},(_,i)=>{
-      const d=addDays(s,i), ds=fmtD(d), items=calList(ds), isT=ds===todayStr;
+      const d=addDays(s,i), ds=fmtD(d), items=syncRec(ds), isT=ds===todayStr;
       return`<div class="day-col${isT?' today':''}">
         <div class="day-hd"><strong>${DOW[i]}, ${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}</strong><span class="mu">${isT?'сегодня':(items.length?items.filter(x=>x.done).length+'/'+items.length:'')}</span></div>
         <ul class="day-items">${items.map((it,idx)=>`<li class="di${it.done?' dn':''}" draggable="true" data-drag-d="${ds}" data-drag-i="${idx}">
           <span class="drag-h" title="Перетащить">⋮⋮</span>
           <input type="checkbox" data-cd="${ds}" data-ci="${idx}"${it.done?' checked':''}>
           <span>${esc(it.t)}</span>
+          ${it.rid?'<span class="rec-badge" title="Повтор">↻</span>':''}
           <button class="ic" data-del="${ds}" data-ci="${idx}" aria-label="Удалить">✕</button>
         </li>`).join('')}</ul>
         <div class="day-add">
@@ -439,10 +514,10 @@ function renderCal(){
     const first=new Date(y,m,1);
     const start=startOfWeek(first);
     const cells=Array.from({length:42},(_,i)=>addDays(start,i));
-    const selItems=calList(selDate);
+    const selItems=syncRec(selDate);
     body=`<div class="month-dow">${DOW.map(w=>`<div>${w}</div>`).join('')}</div>
       <div class="month-grid">${cells.map(d=>{
-        const ds=fmtD(d), items=calList(ds), out=d.getMonth()!==m, isT=ds===todayStr, isSel=ds===selDate;
+        const ds=fmtD(d), items=syncRec(ds), out=d.getMonth()!==m, isT=ds===todayStr, isSel=ds===selDate;
         return`<div class="mcell${out?' out':''}${isT?' today':''}${isSel?' sel':''}" data-sel="${ds}">
           <div class="mnum"><span>${d.getDate()}</span>${items.length?`<small class="mu">${items.filter(x=>x.done).length}/${items.length}</small>`:''}</div>
           ${items.slice(0,2).map(it=>`<div class="mpill${it.done?' dn':''}">${esc(it.t)}</div>`).join('')}
@@ -461,6 +536,7 @@ function renderCal(){
         ${selItems.length?`<ul class="tlist">${selItems.map((it,idx)=>`<li class="titem${it.done?' dn':''}" draggable="true" data-drag-d="${selDate}" data-drag-i="${idx}">
           <span class="drag-h" title="Перетащить">⋮⋮</span>
           <label><input type="checkbox" data-cd="${selDate}" data-ci="${idx}"${it.done?' checked':''}><span>${esc(it.t)}</span></label>
+          ${it.rid?'<span class="rec-badge" title="Повтор">↻</span>':''}
           <button class="ic" data-del="${selDate}" data-ci="${idx}" aria-label="Удалить">✕</button>
         </li>`).join('')}</ul>`:''}
       </div>`;
@@ -479,7 +555,8 @@ function renderCal(){
         <button class="btn sm" id="calToday">Сегодня</button>
       </div>
     </div>
-    ${body}`;
+    ${body}
+    ${renderRecBox()}`;
 }
 
 /* ---------- Шпаргалка / Пособие по C++ ---------- */
@@ -776,6 +853,18 @@ function addCalTask(date,text){
   calList(date).push({t:v,done:false});save();rf();
 }
 
+function addRecRule(){
+  const inp=$('#recText');
+  const v=inp?inp.value.trim():'';
+  if(!v)return toast('Введите название задачи');
+  if(!recDraftDays.length)return toast('Выберите хотя бы один день недели');
+  S.rec.push({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:v,days:recDraftDays.slice()});
+  save();
+  if(inp)inp.value='';
+  toast('Повторяющаяся задача добавлена');
+  rf();
+}
+
 /* ---------- Drag and Drop для задач ---------- */
 let dragSrc=null;
 document.addEventListener('dragstart',e=>{
@@ -815,8 +904,21 @@ document.addEventListener('drop',e=>{
 document.addEventListener('click',e=>{const t=e.target,b=t.closest('button'),d=b?b.dataset:{};
   if(b){
     if(d.tab)return show(d.tab);
+    if(d.hday){homeDay=d.hday;return renderHome()}
     if(d.subj){curSubj=d.subj;return renderEge()}
     if(d.cpp){curCpp=d.cpp;return renderCpp()}
+    if(d.rdow!==undefined){
+      const dw=+d.rdow;
+      const idx=recDraftDays.indexOf(dw);
+      if(idx>=0)recDraftDays.splice(idx,1);else recDraftDays.push(dw);
+      b.setAttribute('aria-pressed',recDraftDays.includes(dw));
+      return;
+    }
+    if(b.id==='recAdd')return addRecRule();
+    if(d.rdel){
+      S.rec=S.rec.filter(x=>x.id!==d.rdel);
+      save();toast('Правило повтора удалено');return rf();
+    }
     if(d.go){const[k,n]=d.go.split(',');return openDr(k,+n)}
     if(d.f){const[k,f]=d.f.split(',');F[k].f=+f;return renderSubjBody(k)}
     if(d.cs){F[d.cs].cs=!F[d.cs].cs;return renderSubjBody(d.cs)}
@@ -825,7 +927,11 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('button'),d=b
     if(d.ed!==undefined){S.d[DR.k][DR.n].err.splice(+d.ed,1);save();return renderDr()}
     if(d.st!==undefined){const h=b.closest('[data-n]'),k=h.dataset.k,n=+h.dataset.n;S.d[k][n].s=+d.st;save();
       return h===dr?renderDr():renderSubjBody(k)}
-    if(b.id==='homeAddB'){const inp=$('#homeAddI');addCalTask(td(),inp.value);return}
+    if(b.id==='homeAddB'){
+      const inp=$('#homeAddI');
+      addCalTask(homeDay==='today'?td():tmrw(),inp.value);
+      return;
+    }
     if(d.addBtn){const inp=document.querySelector(`[data-add-d="${d.addBtn}"]`);if(inp)addCalTask(d.addBtn,inp.value);return}
     if(d.del!==undefined){e.stopPropagation();calList(d.del).splice(+d.ci,1);save();return rf()}
     if(d.cview){calView=d.cview;return renderCal()}
@@ -835,7 +941,7 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('button'),d=b
     if(b.id==='copyCppTpl'){navigator.clipboard?.writeText(CPP_TPL).then(()=>toast('Шаблон скопирован')).catch(()=>toast('Выделите и скопируйте вручную'));return}
     if(b.id==='bTh'){S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();applyTheme();return renderSet()}
     if(b.id==='bExp'){
-      const data=JSON.stringify({app:'ege10-tracker',version:3,exported:new Date().toISOString(),theme:S.theme,examDate:S.examDate,d:S.d,cal:S.cal},null,2);
+      const data=JSON.stringify({app:'ege10-tracker',version:4,exported:new Date().toISOString(),theme:S.theme,examDate:S.examDate,d:S.d,cal:S.cal,rec:S.rec},null,2);
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
       a.download='ege-tracker-'+td()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return toast('Файл сохранён');
     }
@@ -866,7 +972,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape')closeDr();
   if(e.key==='Enter'&&e.target.id==='errI'){const v=e.target.value.trim();if(!v)return;
     S.d[DR.k][DR.n].err.push({t:v,done:false});save();e.target.value='';renderDr()}
-  if(e.key==='Enter'&&e.target.id==='homeAddI'){addCalTask(td(),e.target.value)}
+  if(e.key==='Enter'&&e.target.id==='homeAddI'){addCalTask(homeDay==='today'?td():tmrw(),e.target.value)}
+  if(e.key==='Enter'&&e.target.id==='recText'){addRecRule()}
   if(e.key==='Enter'&&e.target.dataset.addD){addCalTask(e.target.dataset.addD,e.target.value)}
   if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')&&e.target===document.activeElement){e.preventDefault();openDr(e.target.dataset.k,+e.target.dataset.n)}});
 
