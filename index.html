@@ -49,6 +49,8 @@ main{padding-top:24px;padding-bottom:60px}
 .d0{background:var(--r)}.d1{background:var(--y)}.d2{background:var(--g)}
 
 .hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:14px;margin-bottom:18px;align-items:stretch}
+.home-shd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mock-pill{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--sf2);border:1px solid var(--ln);color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
 .day-switch{display:inline-flex;background:var(--sf2);border-radius:8px;padding:2px;gap:2px}
 .day-switch button{border:0;background:none;border-radius:6px;padding:4px 10px;font-size:.82rem;color:var(--mu);font-weight:500}
 .day-switch button[aria-pressed=true]{background:var(--sf);color:var(--tx);box-shadow:0 0 0 1px var(--ln)}
@@ -117,9 +119,39 @@ main{padding-top:24px;padding-bottom:60px}
 .subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .subtabs button{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:7px 14px;font-size:.88rem;color:var(--mu);font-weight:500}
 .subtabs button[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.subtabs button .st-sc{display:inline-block;margin-left:6px;padding:0 6px;border-radius:5px;font-size:.76rem;font-weight:600;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font-variant-numeric:tabular-nums}
+.subtabs button[aria-pressed=true] .st-sc{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
 .head h2{font-size:1.35rem}.head .pct{margin:0;font-size:1.55rem}
 .note{margin:10px 0 0}
+
+/* Пробники ЕГЭ */
+.mock-box{margin:14px 0 4px;padding:14px 16px}
+.mock-box.editing{border-color:var(--ac);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 25%,transparent)}
+.mock-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
+.mock-res{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;min-width:0}
+.mock-lbl{font-size:.84rem;color:var(--mu);font-weight:500}
+.mock-val{font-size:1.65rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.mock-val small{font-size:.9rem;color:var(--mu);font-weight:400;margin-left:2px}
+.mock-delta{font-size:.8rem;font-weight:600;padding:1px 7px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mock-delta.up{color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.mock-delta.dn{color:var(--r);background:color-mix(in srgb,var(--r) 14%,transparent)}
+.mock-delta.eq{color:var(--mu);background:var(--sf2)}
+.mock-meta{font-size:.84rem;color:var(--mu);overflow-wrap:anywhere}
+.mock-acts{display:flex;align-items:center;gap:6px}
+.mock-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.mock-form input{background:var(--sf2);border:1px solid var(--ln);border-radius:7px;padding:6px 10px;font-size:.88rem;min-width:0}
+.mock-form input[type=number]{width:130px;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.mock-form input[type=text]{flex:1 1 190px}
+.mock-form input[type=date]{flex:0 0 auto}
+.mock-hist{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln);display:grid;gap:10px}
+.mock-chart{width:100%;max-height:112px;display:block;overflow:visible}
+.mock-hlist{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.mock-hrow{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;background:var(--sf2);border:1px solid var(--ln);border-radius:7px;padding:6px 10px;font-size:.86rem}
+.mock-hrow strong{font-variant-numeric:tabular-nums;min-width:56px}
+.mock-hrow .mock-hnote{flex:1 1 140px;color:var(--tx);overflow-wrap:anywhere}
+.mock-hrow .mock-hdate{color:var(--mu);font-size:.8rem;white-space:nowrap}
+
 .tb{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--ln);background:var(--sf);border-radius:7px;padding:4px 11px;font-size:.84rem;color:var(--mu)}
@@ -193,6 +225,7 @@ main{padding-top:24px;padding-bottom:60px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:760px){
   .wrap{padding:0 14px}.hd small{display:none}.hero{grid-template-columns:1fr}
+  .mock-form input[type=number],.mock-form input[type=date]{flex:1 1 120px;width:auto}
   .card{grid-template-columns:28px minmax(0,1fr)}.card .seg,.card .nb{grid-column:1/-1}.card .seg{display:flex}.card .seg button{flex:1;justify-content:center}
   .month-grid,.month-dow{gap:3px}.mcell{min-height:66px;padding:5px}
   .cs-grid{grid-template-columns:1fr}
@@ -300,6 +333,7 @@ const TABS=[['home','Главная'],['ege','Трекер ЕГЭ'],['cal','Ра
 const DOW=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const DOW_NUM=[1,2,3,4,5,6,0]; // JS getDay() для Пн..Вс
 const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MON_S=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const KEY='ege10_tracker_v1';
 const F={};KS.forEach(k=>F[k]={f:-1,q:'',cs:false});
 
@@ -309,11 +343,13 @@ const fmtD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Str
 const td=()=>fmtD(new Date());
 const tmrw=()=>fmtD(addDays(new Date(),1));
 const parseD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtMockDate=ds=>{const d=parseD(ds),y=new Date().getFullYear();return`${d.getDate()} ${MON_S[d.getMonth()]}${d.getFullYear()!==y?' '+d.getFullYear():''}`};
+const sortMocks=arr=>arr.sort((a,b)=>a.date.localeCompare(b.date)||(a.ts||0)-(b.ts||0));
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const startOfWeek=d=>{const x=new Date(d);const day=x.getDay();const diff=day===0?-6:1-day;x.setDate(x.getDate()+diff);return x};
 
-const mk=()=>{const s={theme:null,today:{date:td(),items:{}},d:{},cal:{},rec:[],examDate:'2028-06-01'};
-  KS.forEach(k=>{s.d[k]={};D[k].t.forEach(t=>s.d[k][t[0]]={s:0,alg:'',err:[]})});return s};
+const mk=()=>{const s={theme:null,today:{date:td(),items:{}},d:{},cal:{},rec:[],mocks:{},examDate:'2028-06-01'};
+  KS.forEach(k=>{s.d[k]={};s.mocks[k]=[];D[k].t.forEach(t=>s.d[k][t[0]]={s:0,alg:'',err:[]})});return s};
 function merge(r){const b=mk();b.theme=r.theme==='dark'||r.theme==='light'?r.theme:null;
   KS.forEach(k=>{for(const n in b.d[k]){const x=r.d&&r.d[k]&&r.d[k][n];if(!x)continue;
     b.d[k][n]={s:[0,1,2].includes(x.s)?x.s:0,alg:String(x.alg!==undefined?x.alg:(x.n||'')),
@@ -323,6 +359,22 @@ function merge(r){const b=mk();b.theme=r.theme==='dark'||r.theme==='light'?r.the
   if(Array.isArray(r.rec))b.rec=r.rec.filter(x=>x&&x.id&&x.t&&Array.isArray(x.days)).map(x=>({
     id:String(x.id),t:String(x.t).slice(0,200),days:x.days.filter(d=>d>=0&&d<=6)
   }));
+  if(r.mocks&&typeof r.mocks==='object'){
+    KS.forEach(k=>{
+      if(Array.isArray(r.mocks[k])){
+        b.mocks[k]=r.mocks[k]
+          .filter(m=>m&&typeof m.score==='number'&&Number.isFinite(m.score))
+          .map((m,idx)=>({
+            id:String(m.id||('m'+Date.now().toString(36)+idx+'_'+Math.random().toString(36).slice(2,5))),
+            score:Math.max(0,Math.min(100,Math.round(m.score))),
+            date:/^\d{4}-\d{2}-\d{2}$/.test(String(m.date||''))?String(m.date):td(),
+            note:String(m.note||'').slice(0,120),
+            ts:typeof m.ts==='number'&&Number.isFinite(m.ts)?m.ts:idx
+          }));
+        sortMocks(b.mocks[k]);
+      }
+    });
+  }
   if(r.examDate&&/^\d{4}-\d{2}-\d{2}$/.test(r.examDate))b.examDate=r.examDate;
   return b}
 function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.d)return merge(r)}catch(e){}return mk()}
@@ -348,6 +400,117 @@ function syncRec(dateStr){
   return list;
 }
 
+/* ---------- Пробники ЕГЭ ---------- */
+let mockEdit=null;
+const mockHistOpen={};
+function getMockInfo(k){
+  const list=S.mocks[k]||[];
+  const last=list.length?list[list.length-1]:null;
+  const prev=list.length>1?list[list.length-2]:null;
+  const delta=last&&prev?last.score-prev.score:null;
+  return{list,last,prev,delta};
+}
+const deltaBadge=d=>d===null?'':d>0?`<span class="mock-delta up" title="К предыдущему пробнику">↑ +${d}</span>`:d<0?`<span class="mock-delta dn" title="К предыдущему пробнику">↓ −${Math.abs(d)}</span>`:`<span class="mock-delta eq" title="К предыдущему пробнику">= 0</span>`;
+const deltaMini=d=>d===null?'':d>0?`<span style="color:var(--g)">+${d}</span>`:d<0?`<span style="color:var(--r)">−${Math.abs(d)}</span>`:`<span style="color:var(--mu)">=0</span>`;
+function mockChartH(list){
+  if(list.length<2)return'';
+  const W=460,H=96,pL=28,pR=14,pT=14,pB=16;
+  const pw=W-pL-pR,ph=H-pT-pB;
+  const X=i=>pL+(i/(list.length-1))*pw;
+  const Y=v=>pT+(1-v/100)*ph;
+  const pts=list.map((m,i)=>`${X(i).toFixed(1)},${Y(m.score).toFixed(1)}`);
+  const area=`M${X(0).toFixed(1)},${Y(0).toFixed(1)} L${pts.join(' L')} L${X(list.length-1).toFixed(1)},${Y(0).toFixed(1)} Z`;
+  const grid=[0,50,100].map(v=>`<line x1="${pL}" y1="${Y(v).toFixed(1)}" x2="${W-pR}" y2="${Y(v).toFixed(1)}" stroke="var(--ln)" stroke-dasharray="${v===50?'3,3':'none'}" stroke-width="1"/><text x="${pL-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--mu)">${v}</text>`).join('');
+  const labels=list.length<=10?list.map((m,i)=>`<text x="${X(i).toFixed(1)}" y="${(m.score>84?Y(m.score)+13:Y(m.score)-7).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--tx)">${m.score}</text>`).join(''):'';
+  const dots=list.map((m,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(m.score).toFixed(1)}" r="${i===list.length-1?4.2:3}" fill="var(--ac)" stroke="var(--sf)" stroke-width="1.5"><title>${m.score}/100 · ${esc(fmtMockDate(m.date))}${m.note?' · '+esc(m.note):''}</title></circle>`).join('');
+  return`<svg class="mock-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Динамика баллов за пробники">${grid}<path d="${area}" fill="var(--ac)" opacity=".1"/><polyline fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.join(' ')}"/>${labels}${dots}</svg>`;
+}
+function renderMockBox(k){
+  const{list,last,delta}=getMockInfo(k);
+  const ed=mockEdit&&mockEdit.k===k?list.find(m=>m.id===mockEdit.id):null;
+  const open=!!mockHistOpen[k]&&list.length>0;
+  const rev=list.map((m,i)=>({m,d:i>0?m.score-list[i-1].score:null})).reverse();
+  const metaParts=[];
+  if(last){
+    metaParts.push(esc(fmtMockDate(last.date)));
+    if(last.note)metaParts.push(esc(last.note));
+  }
+  return`<div class="box mock-box${ed?' editing':''}" id="mockBox-${k}">
+    <div class="mock-top">
+      <div class="mock-res">
+        <span class="mock-lbl">Последний пробник</span>
+        <span class="mock-val">${last?last.score:'—'}<small>/ 100</small></span>
+        ${deltaBadge(delta)}
+        ${metaParts.length?`<span class="mock-meta">${metaParts.join(' · ')}</span>`:`<span class="mock-meta">Пока не записан</span>`}
+      </div>
+      <div class="mock-acts">
+        ${last?`<button class="ic" data-mock-edit="${k},${esc(last.id)}" title="Исправить последний пробник" aria-label="Исправить последний пробник">✎</button>`:''}
+        ${list.length?`<button class="btn sm" data-mock-hist="${k}" aria-expanded="${open}">История · ${list.length}</button>`:''}
+      </div>
+    </div>
+    <div class="mock-form" data-mock-form="${k}">
+      <input type="number" inputmode="numeric" min="0" max="100" step="1" id="mockScore-${k}" value="${ed?String(ed.score):''}" placeholder="Балл (0–100)" aria-label="Балл за пробник от 0 до 100">
+      <input type="text" id="mockNote-${k}" maxlength="120" value="${ed?esc(ed.note):''}" placeholder="Вариант или заметка (необязательно)" aria-label="Вариант или заметка к пробнику">
+      <input type="date" id="mockDate-${k}" value="${ed?ed.date:td()}" aria-label="Дата пробника">
+      <button class="btn ac sm" data-mock-save="${k}">${ed?'Сохранить':'Записать'}</button>
+      ${ed?`<button class="btn sm" data-mock-cancel="${k}">Отмена</button>`:''}
+    </div>
+    ${open?`<div class="mock-hist">
+      ${mockChartH(list)}
+      <ul class="mock-hlist">${rev.map(({m,d})=>`<li class="mock-hrow">
+        <strong>${m.score} / 100</strong>
+        ${deltaBadge(d)}
+        <span class="mock-hdate">${esc(fmtMockDate(m.date))}</span>
+        <span class="mock-hnote">${m.note?esc(m.note):'<span class="mu">без заметки</span>'}</span>
+        <button class="ic" data-mock-edit="${k},${esc(m.id)}" title="Изменить" aria-label="Изменить запись">✎</button>
+        <button class="ic" data-mock-del="${k},${esc(m.id)}" title="Удалить" aria-label="Удалить запись">✕</button>
+      </li>`).join('')}</ul>
+    </div>`:''}
+  </div>`;
+}
+function updMockUI(k){
+  const el=$('#mockBox-'+k);
+  if(el)el.outerHTML=renderMockBox(k);
+  const subBtn=document.querySelector(`.subtabs button[data-subj="${k}"]`);
+  if(subBtn){
+    const{last}=getMockInfo(k);
+    subBtn.innerHTML=D[k].name+(last?` <span class="st-sc">${last.score}</span>`:'');
+  }
+}
+function saveMock(k){
+  const sEl=$('#mockScore-'+k), nEl=$('#mockNote-'+k), dEl=$('#mockDate-'+k);
+  if(!sEl)return;
+  const raw=sEl.value.trim().replace(',','.');
+  const num=Number(raw);
+  if(raw===''||!Number.isFinite(num)||num<0||num>100){
+    toast('Введите балл от 0 до 100');
+    sEl.focus();
+    return;
+  }
+  const score=Math.round(num);
+  const note=nEl?nEl.value.trim().slice(0,120):'';
+  const date=dEl&&/^\d{4}-\d{2}-\d{2}$/.test(dEl.value)?dEl.value:td();
+  if(!Array.isArray(S.mocks[k]))S.mocks[k]=[];
+  if(mockEdit&&mockEdit.k===k){
+    const target=S.mocks[k].find(m=>m.id===mockEdit.id);
+    if(target){
+      target.score=score;target.note=note;target.date=date;
+      sortMocks(S.mocks[k]);
+      toast(`Пробник обновлён: ${score}/100`);
+    }
+    mockEdit=null;
+  } else {
+    S.mocks[k].push({
+      id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+      score,date,note,ts:Date.now()
+    });
+    sortMocks(S.mocks[k]);
+    toast(`Пробник записан: ${score}/100`);
+  }
+  save();
+  updMockUI(k);
+}
+
 let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
 function stats(k){const cnt=[0,0,0],t=D[k].t.length;for(const n in S.d[k])cnt[S.d[k][n].s]++;
   return{cnt,t,p:Math.round((cnt[2]+cnt[1]*.5)/t*100),g:cnt[2]/t*100,y:cnt[1]/t*100}}
@@ -368,8 +531,6 @@ function renderHome(){
   const targetStr=homeDay==='today'?td():tmrw();
   const items=syncRec(targetStr);
   const doneCnt=items.filter(x=>x.done).length;
-  const dObj=parseD(targetStr);
-  const dayLabel=`${dObj.getDate()} ${MONTHS[dObj.getMonth()].slice(0,3)}`;
   const now=new Date(), ex=parseD(S.examDate||'2028-06-01');
   const diffDays=Math.max(0,Math.ceil((ex-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000));
   const totalPct=Math.round(KS.reduce((a,k)=>a+stats(k).p,0)/KS.length);
@@ -410,9 +571,13 @@ function renderHome(){
       </div>
     </div>
 
-    <div class="g3">${KS.map(k=>{const s=stats(k);
+    <div class="g3">${KS.map(k=>{const s=stats(k),{last,delta}=getMockInfo(k);
       return`<div class="box" style="cursor:pointer" data-open-subj="${k}">
-        <h3>${D[k].name}</h3><div class="mu">Освоено ${s.cnt[2]} из ${s.t} тем</div>
+        <div class="home-shd">
+          <h3>${D[k].name}</h3>
+          ${last?`<span class="mock-pill" title="Последний пробник: ${esc(fmtMockDate(last.date))}${last.note?' · '+esc(last.note):''}">${last.score}/100 ${deltaMini(delta)}</span>`:`<span class="mu" style="font-size:.78rem">Пробник: —</span>`}
+        </div>
+        <div class="mu">Освоено ${s.cnt[2]} из ${s.t} тем</div>
         <div class="pct">${s.p}<small>% готовности</small></div>${barH(s)}
         <div class="cnts"><span><i class="dot d0"></i>${s.cnt[0]}</span><span><i class="dot d1"></i>${s.cnt[1]}</span><span><i class="dot d2"></i>${s.cnt[2]}</span></div>
       </div>`}).join('')}</div>`;
@@ -421,7 +586,7 @@ function renderHome(){
 let curSubj='inf';
 function renderEge(){
   $('#v-ege').innerHTML=`
-    <div class="subtabs">${KS.map(k=>`<button data-subj="${k}" aria-pressed="${curSubj===k}">${D[k].name}</button>`).join('')}</div>
+    <div class="subtabs">${KS.map(k=>{const{last}=getMockInfo(k);return`<button data-subj="${k}" aria-pressed="${curSubj===k}">${D[k].name}${last?` <span class="st-sc">${last.score}</span>`:''}</button>`}).join('')}</div>
     <div id="egeBody"></div>`;
   renderSubjBody(curSubj);
 }
@@ -431,6 +596,7 @@ function renderSubjBody(k){
   $('#egeBody').innerHTML=`
     <div class="head"><div><h2>${D[k].name}</h2><span class="mu">Освоено ${s.cnt[2]} из ${s.t} тем · в работе ${s.cnt[1]}</span></div><div class="pct">${s.p}<small>%</small></div></div>
     ${barH(s)}
+    ${renderMockBox(k)}
     ${k==='inf'?'<p class="mu note">Способы решения: без значка — лучший, ≈ — средний, ✕ — худший (шпаргалка на 2027 год).</p>':''}
     <div class="tb">
       <div class="chips">
@@ -796,7 +962,7 @@ function renderSet(){
       </div>
 
       <div class="set-row">
-        <div><h4>Экспорт данных</h4><div class="mu">Сохранить весь прогресс, заметки и расписание в JSON</div></div>
+        <div><h4>Экспорт данных</h4><div class="mu">Сохранить весь прогресс, пробники, заметки и расписание в JSON</div></div>
         <button class="btn" id="bExp">Экспорт JSON</button>
       </div>
 
@@ -806,7 +972,7 @@ function renderSet(){
       </div>
 
       <div class="set-row">
-        <div><h4>Сброс данных</h4><div class="mu">Удалить весь прогресс, заметки и задачи расписания</div></div>
+        <div><h4>Сброс данных</h4><div class="mu">Удалить весь прогресс, пробники, заметки и задачи расписания</div></div>
         <button class="btn dg" id="bRes">Сбросить всё</button>
       </div>
     </div>`;
@@ -905,8 +1071,13 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('button'),d=b
   if(b){
     if(d.tab)return show(d.tab);
     if(d.hday){homeDay=d.hday;return renderHome()}
-    if(d.subj){curSubj=d.subj;return renderEge()}
+    if(d.subj){curSubj=d.subj;if(mockEdit&&mockEdit.k!==curSubj)mockEdit=null;return renderEge()}
     if(d.cpp){curCpp=d.cpp;return renderCpp()}
+    if(d.mockSave)return saveMock(d.mockSave);
+    if(d.mockCancel){mockEdit=null;return updMockUI(d.mockCancel)}
+    if(d.mockHist){const k=d.mockHist;mockHistOpen[k]=!mockHistOpen[k];return updMockUI(k)}
+    if(d.mockEdit){const i=d.mockEdit.indexOf(','),k=d.mockEdit.slice(0,i),id=d.mockEdit.slice(i+1);mockEdit={k,id};updMockUI(k);const inp=$('#mockScore-'+k);if(inp){inp.focus();inp.select()}return}
+    if(d.mockDel){const i=d.mockDel.indexOf(','),k=d.mockDel.slice(0,i),id=d.mockDel.slice(i+1);S.mocks[k]=(S.mocks[k]||[]).filter(m=>m.id!==id);if(mockEdit&&mockEdit.k===k&&mockEdit.id===id)mockEdit=null;save();toast('Запись о пробнике удалена');return updMockUI(k)}
     if(d.rdow!==undefined){
       const dw=+d.rdow;
       const idx=recDraftDays.indexOf(dw);
@@ -941,14 +1112,14 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('button'),d=b
     if(b.id==='copyCppTpl'){navigator.clipboard?.writeText(CPP_TPL).then(()=>toast('Шаблон скопирован')).catch(()=>toast('Выделите и скопируйте вручную'));return}
     if(b.id==='bTh'){S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();applyTheme();return renderSet()}
     if(b.id==='bExp'){
-      const data=JSON.stringify({app:'ege10-tracker',version:4,exported:new Date().toISOString(),theme:S.theme,examDate:S.examDate,d:S.d,cal:S.cal,rec:S.rec},null,2);
+      const data=JSON.stringify({app:'ege10-tracker',version:5,exported:new Date().toISOString(),theme:S.theme,examDate:S.examDate,d:S.d,cal:S.cal,rec:S.rec,mocks:S.mocks},null,2);
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
       a.download='ege-tracker-'+td()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return toast('Файл сохранён');
     }
     if(b.id==='bImp')return $('#fIn').click();
     if(b.id==='bRes'){
-      if(!confirm('Сбросить весь прогресс, заметки и расписание? Это действие нельзя отменить.'))return;
-      closeDr();const th=S.theme;S=mk();S.theme=th;save();KS.forEach(k=>{F[k]={f:-1,q:'',cs:false}});rf();return toast('Данные сброшены');
+      if(!confirm('Сбросить весь прогресс, пробники, заметки и расписание? Это действие нельзя отменить.'))return;
+      closeDr();const th=S.theme;S=mk();S.theme=th;mockEdit=null;KS.forEach(k=>{F[k]={f:-1,q:'',cs:false};mockHistOpen[k]=false});save();rf();return toast('Данные сброшены');
     }
   }
   const openSubj=t.closest('[data-open-subj]');
@@ -970,6 +1141,9 @@ document.addEventListener('input',e=>{const t=e.target;
 
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')closeDr();
+  if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.closest&&e.target.closest('.mock-form')){
+    e.preventDefault();saveMock(e.target.closest('.mock-form').dataset.mockForm);return;
+  }
   if(e.key==='Enter'&&e.target.id==='errI'){const v=e.target.value.trim();if(!v)return;
     S.d[DR.k][DR.n].err.push({t:v,done:false});save();e.target.value='';renderDr()}
   if(e.key==='Enter'&&e.target.id==='homeAddI'){addCalTask(homeDay==='today'?td():tmrw(),e.target.value)}
@@ -980,7 +1154,7 @@ document.addEventListener('keydown',e=>{
 $('#fIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j.d!=='object')throw 0;
     if(!confirm('Заменить текущий прогресс данными из файла?'))return;
-    closeDr();S=merge(j);save();applyTheme();rf();toast('Прогресс импортирован')}
+    closeDr();mockEdit=null;S=merge(j);save();applyTheme();rf();toast('Прогресс импортирован')}
     catch(err){toast('Не удалось прочитать файл: нужен JSON, экспортированный из этого трекера')}};
   r.readAsText(f);e.target.value=''};
 
